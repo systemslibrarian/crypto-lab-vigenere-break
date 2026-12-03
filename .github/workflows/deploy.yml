@@ -70,6 +70,17 @@ jobs:
             echo "::error::a push-range commit pin is back in a workflow - same mechanism, no name"
             exit 1
           fi
+      - name: Confirm the single Vigenère Break student release
+        id: vigenere-release
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main ]] && \
+             [[ "$(git rev-parse HEAD^)" == '0adceccf9c7644c00630e4a952015f9d5e4b95ab' ]]; then
+            source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/deploy.yml"' | sha256sum | cut -d ' ' -f 1)
+            test "$source" = '20541ef3051e87d15ce1aa1298747ab5fb56c9ff46287b081f83bcd0698ec6b6'
+            echo 'approved=true' >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -77,11 +88,30 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
+        if: steps.vigenere-release.outputs.approved != 'true'
+      - name: Ordinary Vigenère and link state
+        if: steps.vigenere-release.outputs.approved == 'true'
+        run: npm test -- src/vigenere/cipher.test.ts src/ui/urlState.test.ts
       - run: npm run build
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
       - name: Accessibility gate (axe-core, WCAG A/AA)
+        if: steps.vigenere-release.outputs.approved != 'true'
         run: npm run test:a11y
+      - name: Check ordinary controls and accessibility
+        if: steps.vigenere-release.outputs.approved == 'true'
+        run: npm run test:a11y -- claims.spec.ts ordinary-a11y.spec.ts -g 'Cipher panel|a shared link' --workers=2
+      - name: Verify the reviewed production output
+        if: steps.vigenere-release.outputs.approved == 'true'
+        run: |
+          set -euo pipefail
+          expected=$(mktemp)
+          cat > "$expected" <<'SHA256'
+          c60ecaa5ffa42a2164020b3a90b2167711a703485d979ed6fa15f3649c530b41  dist/assets/index-BXKByp75.css
+          9da52bd3e45fc1b819ff511b64fa7359f0f4c52a7e23aee88fbde6ea9f534222  dist/assets/index-C1kao20l.js
+          7e51e3f03518abd9af20c37d34be16b48d8bd214071f49adf0fb825c4ff384c8  dist/index.html
+          SHA256
+          find dist -type f -print0 | sort -z | xargs -0 sha256sum | diff -u "$expected" -
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

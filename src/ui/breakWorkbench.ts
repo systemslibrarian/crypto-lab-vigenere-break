@@ -102,7 +102,7 @@ export function createBreakWorkbench(): HTMLElement {
   const metaHost = el('div', { id: 'sample-meta' });
 
   // — Ciphertext input + counters + actions —
-  const ctInput = el('textarea', { id: 'ct-input', rows: 3, spellcheck: false, 'aria-label': 'Ciphertext to analyse' }) as HTMLTextAreaElement;
+  const ctInput = el('textarea', { id: 'ct-input', rows: 3, spellcheck: false, 'aria-label': 'Ciphertext to analyse', 'aria-describedby': 'ct-share-note' }) as HTMLTextAreaElement;
   ctInput.value = ciphertext;
   const counters = el('p', { class: 'hint', id: 'ct-counts', 'aria-live': 'polite' });
   const warn = el('p', { class: 'hint', id: 'ct-warn', role: 'status', style: 'color:var(--caution)' });
@@ -177,6 +177,7 @@ export function createBreakWorkbench(): HTMLElement {
     el('div', { class: 'row' }, [
       el('div', {}, [
         el('label', { for: 'ct-input', text: 'Ciphertext (or paste your own)' }),
+        el('p', { class: 'hint', id: 'ct-share-note', text: 'Custom ciphertext is saved in this page’s URL. Copying or sharing the link can include that text.' }),
         ctInput,
         counters,
         warn,

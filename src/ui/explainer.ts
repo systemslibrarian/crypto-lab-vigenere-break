@@ -128,8 +128,8 @@ export function createExplainer(): HTMLElement {
   function renderHistory() {
     const host = el('div');
     const items: [string, string][] = [
-      ['1553 — Bellaso', 'Giovan Battista Bellaso publishes the repeating-keyword cipher later misattributed to Blaise de Vigenère. It earns the name “le chiffre indéchiffrable.”'],
-      ['1586 — Vigenère', 'Blaise de Vigenère describes a stronger autokey variant; history pins the weaker repeating-key version to his name instead.'],
+      ['1553 — Bellaso', 'Giovan Battista Bellaso publishes a keyed polyalphabetic system using reciprocal alphabets. Its keyed idea is an antecedent of the classroom cipher.'],
+      ['1586 — Vigenère', 'Blaise de Vigenère discusses Bellaso’s and Trithemius’s work and presents related tables and autokey methods. This exhibit uses the modern modular A–Z repeating-key convention.'],
       ['c. 1854 — Babbage', 'Charles Babbage privately breaks Vigenère, reportedly by analysing repeated patterns and per-column frequencies. He never publishes.'],
       ['1863 — Kasiski', 'Friedrich Kasiski publishes the spacing-of-repeats method for recovering the key length — the attack now bears his name.'],
       ['1920s — Friedman', 'William F. Friedman puts cryptanalysis on a statistical footing with the index of coincidence, turning key-length recovery into a measurement.'],

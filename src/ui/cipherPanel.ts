@@ -146,7 +146,7 @@ export function createCipherPanel(): HTMLElement {
     keyErr,
     outWrap,
     el('label', { text: 'Per-letter alignment', style: 'margin-top:0.8rem' }),
-    el('p', { class: 'hint', text: 'in = input letter · key = repeating key letter · shift = key index (0–25) · out = result. Scroll horizontally; only A–Z and a–z advance the key. Other characters stay in place. The character count uses Unicode code points.' }),
+    el('p', { class: 'hint', text: 'in = input letter · key = repeating key letter · shift = key index (0–25) · out = result. Scroll horizontally; only A–Z and a–z advance the key and their results are uppercase in both directions. Other characters stay in place. The character count uses Unicode code points.' }),
     stripWrap,
     el('div', { style: 'margin-top:0.8rem' }, [tableau.root])
   );

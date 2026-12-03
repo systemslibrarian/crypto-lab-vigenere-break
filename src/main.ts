@@ -27,7 +27,7 @@ const hero = el('header', { class: 'cl-hero' }, [
     el('p', {
       class: 'cl-hero-why-text',
       text:
-        'A short, reused key looks like strong encryption but leaks its own structure. Vigenère stood as "le chiffre indéchiffrable" for three centuries, then fell to statistics alone — the same trap that dooms any cipher whose keystream repeats.',
+        'A short repeating keyword gives different letters different shifts, yet each position in the cycle still follows the same shift. The lesson shows what that repetition reveals.',
     }),
   ]),
 ]);
@@ -37,7 +37,7 @@ const hero = el('header', { class: 'cl-hero' }, [
 const intro = el('section', { class: 'intro' }, [
   el('p', {
     text:
-      'The Vigenère cipher (Bellaso 1553; later misattributed to Vigenère) resisted cryptanalysis for three centuries — "le chiffre indéchiffrable." Then Charles Babbage (c. 1854) and Friedrich Kasiski (1863) showed its short, repeating key is its undoing, and William Friedman (1920s) gave the statistics a rigorous footing with the index of coincidence.',
+      'Bellaso described keyed polyalphabetic ciphers in the 1550s, and Vigenère presented related systems in 1586. This lesson uses the modern A–Z repeating-key convention commonly called Vigenère. A short repeating keyword makes this classroom cipher vulnerable to statistical analysis.',
   }),
   el('p', {
     html:
@@ -45,7 +45,7 @@ const intro = el('section', { class: 'intro' }, [
   }),
   el('p', { class: 'what-isnt' }, [
     document.createTextNode(
-      "What this isn't: this Vigenère demo uses repeating keywords, not a one-time pad. An OTP requires an independent, uniformly random secret key of at least the message length that is used only once; merely writing a long predictable key does not suffice. An inconclusive statistical attack is not a security guarantee. Not autokey/running-key variants (a noted future extension). Not a general substitution solver. Nothing here is stored or sent anywhere — it all runs in your browser."
+      "What this isn't: this Vigenère demo uses repeating keywords, not a one-time pad. An OTP requires an independent, uniformly random secret key of at least the message length that is used only once; merely writing a long predictable key does not suffice. An inconclusive statistical attack is not a security guarantee. Not autokey/running-key variants (a noted future extension). Not a general substitution solver. The calculations run in your browser. The workbench saves the custom ciphertext and controls in the URL fragment and restores them on reload. Copying or sharing the URL can include that text."
     ),
   ]),
 ]);
@@ -59,6 +59,8 @@ const reading = el('section', { class: 'card sources-card' }, [
     el('a', { href: 'https://www.rfc-editor.org/rfc/rfc4949#section-4', target: '_blank', rel: 'noopener noreferrer', text: 'IETF RFC 4949, Internet Security Glossary (2007), §4 “one-time pad”' }),
     document.createTextNode(' and '),
     el('a', { href: 'https://onlinelibrary.wiley.com/doi/10.1002/j.1538-7305.1949.tb00928.x', target: '_blank', rel: 'noopener noreferrer', text: 'Claude Shannon, Communication Theory of Secrecy Systems (1949)' }),
+    document.createTextNode('. For the historical distinction, see '),
+    el('a', { href: 'https://ecp.ep.liu.se/index.php/histocrypt/issue/download/18/11#page=57', target: '_blank', rel: 'noopener noreferrer', text: 'Paolo Bonavoglia, Trithemius, Bellaso, Vigenère, §§3–5' }),
     document.createTextNode('. The displayed English quality is this demo’s ranking heuristic, not a verification or a probability.'),
   ]),
 ]);

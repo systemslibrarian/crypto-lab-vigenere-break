@@ -2,12 +2,12 @@
 
 ## What It Is
 
-The **Vigenère cipher** is a polyalphabetic substitution cipher: each plaintext letter is shifted by the corresponding letter of a repeating keyword, i.e. `c_i = (p_i + k_(i mod L)) mod 26`. The keyword supplies `L` shift positions. Letters in the keyword can repeat: `MAMA` has four positions, two distinct shifts, and a repeating period of two. Only A–Z and a–z consume a shift in this exhibit. It is a **symmetric** scheme: the same short keyword both encrypts and decrypts, and it is **not** secure by modern standards. This demo implements the cipher *and* its classical break — **Kasiski examination**, the **index of coincidence**, and per-column **chi-squared frequency analysis** — to propose a key from ciphertext alone. The workbench verifies a candidate only when both its key and plaintext match a bundled known answer. A long predictable key is not a one-time pad: an OTP needs an independent, uniformly random, secret key of at least the message length, used only once.
+The **Vigenère cipher** is a polyalphabetic substitution cipher: each plaintext letter is shifted by the corresponding letter of a repeating keyword, i.e. `c_i = (p_i + k_(i mod L)) mod 26`. The keyword supplies `L` shift positions. Letters in the keyword can repeat: `MAMA` has four positions, two distinct shifts, and a repeating period of two. Only A–Z and a–z consume a shift in this exhibit, and processed letters appear uppercase in both directions. Other characters pass through unchanged. The workbench saves custom ciphertext and settings in the URL fragment, which may be included when you share the link. It is a **symmetric** scheme: the same short keyword both encrypts and decrypts, and it is **not** secure by modern standards. This demo implements the cipher *and* its classical break — **Kasiski examination**, the **index of coincidence**, and per-column **chi-squared frequency analysis** — to propose a key from ciphertext alone. The workbench verifies a candidate only when both its key and plaintext match a bundled known answer. A long predictable key is not a one-time pad: an OTP needs an independent, uniformly random, secret key of at least the message length, used only once.
 
 ## When to Use It
 
 - **Teaching how classical cryptanalysis actually works** — Kasiski spacing, index of coincidence, and frequency analysis are visible end-to-end here, which is why Vigenère is the canonical worked example.
-- **Understanding why key reuse is fatal** — the repeating key is exactly what the break exploits, a lesson that carries directly into modern stream-cipher and one-time-pad discipline.
+- **Understanding repeated keystreams** — repetition creates the weakness here. Modern ChaCha20 requires a unique nonce for each invocation under a fixed key, as specified in [RFC 8439 §§2.4 and 4](https://www.rfc-editor.org/rfc/rfc8439.html#section-4). A one-time pad requires fresh independent pad material.
 - **Puzzles, CTFs, and historical recreation** — Vigenère shows up in beginner crypto challenges and 16th–19th-century historical contexts where this is the right period-accurate tool.
 - **Do NOT use it to protect real data.** A short repeating key has no modern security: sufficient ciphertext enables statistical attacks, as this demo illustrates. For confidentiality use an authenticated modern cipher (e.g. AES-GCM or ChaCha20-Poly1305); for the theoretical result with an independent random one-time pad, see the OTP Vault demo.
 
@@ -28,7 +28,7 @@ Encrypt and decrypt text with a keyword (the panel shows the per-letter key alig
 
 ## Real-World Usage
 
-- A historical confidentiality tool from the 16th through 19th centuries, famously dubbed "le chiffre indéchiffrable" before Babbage and Kasiski showed how to break it.
+- This is the modern modular A–Z classroom convention. [Bonavoglia §§3–5](https://ecp.ep.liu.se/index.php/histocrypt/issue/download/18/11#page=57) traces related systems from Bellaso’s keyed reciprocal alphabets to Vigenère’s later tables and autokey material.
 - A staple teaching example in cryptography courses precisely because its strengths and its break are both tractable by hand.
 - A common beginner-level puzzle in CTFs, escape rooms, and alternate-reality games where period-accurate or lightweight obfuscation is wanted.
 - Today strictly obsolete for security: it is studied to motivate key non-reuse, computational hardness, and the move to modern authenticated ciphers.
