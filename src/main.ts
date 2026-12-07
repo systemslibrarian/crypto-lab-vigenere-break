@@ -3,6 +3,7 @@ import { el } from './ui/dom';
 import { createCipherPanel } from './ui/cipherPanel';
 import { createBreakWorkbench } from './ui/breakWorkbench';
 import { createExplainer } from './ui/explainer';
+import { mountKeyChallenge } from './student-challenge';
 
 const app = document.getElementById('app');
 if (!app) throw new Error('#app mount point missing');
@@ -66,3 +67,5 @@ const reading = el('section', { class: 'card sources-card' }, [
 ]);
 
 app.append(hero, intro, createCipherPanel(), createBreakWorkbench(), createExplainer(), reading);
+mountKeyChallenge(app);
+app.append(reading); // keep the sources card last

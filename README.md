@@ -61,3 +61,16 @@ npm run dev
 *Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
 
 *"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+
+## Attack Challenge
+
+Students write their own Vigenère breaker in JavaScript, in the shared Crypto Lab
+student runner (`crypto-lab-hidden-bit`, pinned at a reviewed commit). Each game
+gives it a fresh 300-letter ciphertext of generated English, and it must return
+the key.
+
+The worked program (index of coincidence for the period, chi-squared for each
+shift) succeeds about 94% of the time with 3- to 6-letter keys and about 54%
+with 12- to 16-letter keys. Against a one-time key it never succeeds. The game,
+the predictions and the checker's 9 tested mutations are in
+[docs/attack-challenge.md](docs/attack-challenge.md).
