@@ -98,7 +98,29 @@ body {
 }
 .intro p { margin: 0.35rem 0; color: var(--ink-soft); max-width: 64ch; }
 .intro a { color: var(--accent-ink); }
-.sources-card a { color: var(--accent-ink); }
+
+.challenge-callout {
+  margin: -0.65rem 0 0;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+}
+#app .challenge-callout a { color: var(--accent-ink); font-weight: 700; }
+
+.lecture-reading {
+  max-width: 920px;
+  margin: 0 auto 2rem;
+  padding: 1rem 1.1rem 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.lecture-reading h2 { margin-top: 0; }
+.lecture-reading li + li { margin-top: 0.9rem; }
+.lecture-reading a { color: var(--accent-ink); }
+.reading-refs { display: block; font-weight: 700; color: var(--accent-ink); }
+.reading-why { margin: 0.25rem 0 0; color: var(--ink-soft); }
 
 /* This demo's theme uses --ink / --ink-soft (not --text / --text-dim); map the
    standard's --text-dim to --ink-soft so hero text clears axe contrast in both themes. */
@@ -358,7 +380,7 @@ details.aria-table th:first-child, details.aria-table td:first-child { text-alig
 
 /* --- Student key-recovery challenge (shared runner: crypto-lab-hidden-bit) ---
    The runner reads --student-* tokens; map them onto this lab's palette. */
-#attack-challenge.student-workspace {
+#challenge.student-workspace {
   --student-bg: var(--bg);
   --student-bg-raised: var(--surface);
   --student-surface: var(--surface);
@@ -390,8 +412,8 @@ details.aria-table th:first-child, details.aria-table td:first-child { text-alig
   border-radius: var(--radius);
   min-width: 0;
 }
-#attack-challenge.student-workspace .student-reference-code code { padding: 0; background-color: transparent; }
-:where(#attack-challenge.student-workspace) button { width: auto; margin-top: 0; }
+#challenge.student-workspace .student-reference-code code { padding: 0; background-color: transparent; }
+:where(#challenge.student-workspace) button { width: auto; margin-top: 0; }
 /* The runner paints a hovered primary button with --student-accent-hover, which
    here is a light text accent; keep the fill dark enough for white text. */
-#attack-challenge.student-workspace .action-btn.primary:hover { background-color: var(--accent); filter: none; }
+#challenge.student-workspace .action-btn.primary:hover { background-color: var(--accent); filter: none; }

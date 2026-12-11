@@ -3,13 +3,15 @@
  * Python version of the worked program produced before this code existed.
  */
 import { describe, expect, it } from 'vitest';
-import { createKeyChallenge, KEY_SPECS, lettersRecovered, makeDraw, sampleInstance, WORDS, type KeyMode } from './key-challenge';
+import { readFileSync } from 'node:fs';
+import { createKeyChallenge, encryptLetters, KEY_SPECS, lettersRecovered, makeDraw, sampleInstance, WORDS, type KeyMode } from './key-challenge';
 import { seededBytes } from './test-platform';
 import { IOC_CHI_ATTACK } from '../student-challenge';
 
-type Program = (oracle: { challenge: (x: unknown) => Promise<unknown> }) => Promise<string>;
+type Program = (oracle: { challenge: (x: unknown) => Promise<unknown> }) => Promise<Uint8Array>;
 const compile = (source: string): Program => new Function(`return (${source});`)() as Program;
-type Record = { key: string; plaintext: string; keyLength: number; recovered: number };
+type Record = { recovered: number; answerLength: number; challenges: number };
+const keyBytes = (key: string): Uint8Array => Uint8Array.from(key, (letter) => letter.charCodeAt(0));
 
 async function play(mode: KeyMode, seed: string, program: Program) {
   const game = await createKeyChallenge(mode, { randomBytes: seededBytes(seed) });
@@ -24,6 +26,24 @@ async function rate(mode: KeyMode, source: string, games: number, seed: string):
 }
 
 describe('key-recovery game mechanics', () => {
+  it('reproduces the shared browser/Python oracle fixtures', () => {
+    const cases = JSON.parse(readFileSync('python/fixtures/vectors.json', 'utf8')) as {
+      name: string;
+      plaintext: string;
+      key: string;
+      challenge: { ciphertext: string; letters: number };
+      candidate_hex: string;
+      recovered: number;
+    }[];
+    for (const fixture of cases) {
+      expect(encryptLetters(fixture.plaintext, fixture.key), fixture.name).toBe(fixture.challenge.ciphertext);
+      expect(fixture.challenge.ciphertext).toHaveLength(fixture.challenge.letters);
+      const candidate = Uint8Array.from(Buffer.from(fixture.candidate_hex, 'hex'));
+      const candidateText = String.fromCharCode(...candidate);
+      expect(lettersRecovered({ plaintext: fixture.plaintext, key: fixture.key, ciphertext: fixture.challenge.ciphertext }, candidateText), fixture.name).toBe(fixture.recovered);
+    }
+  });
+
   it('encrypts c_i = p_i + k_(i mod L) mod 26 over 300 generated letters', () => {
     const inst = sampleInstance('short', makeDraw({ randomBytes: seededBytes('mech') }));
     expect(inst.plaintext).toMatch(/^[A-Z]{300}$/);
@@ -64,19 +84,18 @@ describe('key-recovery game mechanics', () => {
   });
 
   it('wins only when the key decrypts every letter: one wrong key letter loses', async () => {
-    const first = await play('short', 'exact', async () => 'A');
-    const key = first.record.key;
-    expect((await play('short', 'exact', async () => key)).outcome.won).toBe(true);
+    const key = sampleInstance('short', makeDraw({ randomBytes: seededBytes('exact') })).key;
+    expect((await play('short', 'exact', async () => keyBytes(key))).outcome.won).toBe(true);
     const wrong = key.slice(0, -1) + String.fromCharCode(65 + ((key.charCodeAt(key.length - 1) - 65 + 1) % 26));
-    const near = await play('short', 'exact', async () => wrong);
+    const near = await play('short', 'exact', async () => keyBytes(wrong));
     expect(near.outcome.won).toBe(false);
     expect(near.record.recovered).toBeLessThan(300);
     expect(near.record.recovered).toBeGreaterThanOrEqual(200); // a 3-letter key loses a third
   });
 
   it('accepts any key with the same keystream, such as the key written twice', async () => {
-    const first = await play('short', 'twice', async () => 'A');
-    expect((await play('short', 'twice', async () => first.record.key + first.record.key)).outcome.won).toBe(true);
+    const key = sampleInstance('short', makeDraw({ randomBytes: seededBytes('twice') })).key;
+    expect((await play('short', 'twice', async () => keyBytes(key + key))).outcome.won).toBe(true);
   });
 
   it('counts recovered letters against the plaintext, not the ciphertext', () => {
@@ -86,11 +105,26 @@ describe('key-recovery game mechanics', () => {
   });
 
   it('rejects malformed keys and the failure is fatal', async () => {
-    for (const bad of ['', 'abc', 'AB1', 7, null, 'A'.repeat(301)]) {
+    for (const bad of [new Uint8Array(), keyBytes('abc'), keyBytes('AB1'), 7, null, keyBytes('A'.repeat(301))]) {
       const game = await createKeyChallenge('short');
       expect(() => game.parseResult(bad)).toThrow(TypeError);
       await expect(game.oracles.challenge(null)).rejects.toThrow(TypeError);
     }
+  });
+
+  it('allows exactly one awaited challenge query and keeps failures sticky', async () => {
+    const game = await createKeyChallenge('short');
+    await game.oracles.challenge(null);
+    await expect(game.oracles.challenge(null)).rejects.toThrow('exactly one');
+    expect(() => game.parseResult(keyBytes('A'))).toThrow('exactly one');
+  });
+
+  it('does not place the hidden key or plaintext in exported result fields', async () => {
+    const result = await play('short', 'private-result', async () => keyBytes('A'));
+    const serialized = JSON.stringify({ detail: result.outcome.detail, record: result.outcome.record });
+    expect(serialized).not.toContain('plaintext');
+    expect(serialized).not.toContain('"key"');
+    expect(result.record).toMatchObject({ challenges: 0, answerLength: 1 });
   });
 });
 

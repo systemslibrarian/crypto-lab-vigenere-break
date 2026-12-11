@@ -1,0 +1,44 @@
+[
+  {
+    "name": "classic-lemon-over-sixty-letters",
+    "mode": "short",
+    "plaintext": "ATTACKATDAWNATTACKATDAWNATTACKATDAWNATTACKATDAWNATTACKATDAWN",
+    "key": "LEMON",
+    "challenge": {
+      "input": null,
+      "ciphertext": "LXFOPVEFRNHRMHGLGWOGOEIBNEXMQXLXPOJYEFHNNOMHQLAZOGEEOYNEHMKA",
+      "letters": 60
+    },
+    "candidate_hex": "4c454d4f4e",
+    "recovered": 60,
+    "won": true
+  },
+  {
+    "name": "six-letter-key-over-sixty-three-letters",
+    "mode": "short",
+    "plaintext": "THEQUICKBROWNFOXJUMPSOVERTHELAZYDOGTHEQUICKBROWNFOXJUMPSOVERTHE",
+    "key": "ORANGE",
+    "challenge": {
+      "input": null,
+      "ciphertext": "HYEDAMQBBEUABWOKPYAGSBBIFKHRRENPDBMXVVQHOGYSRBCRTFXWAQDJOIKVHYE",
+      "letters": 63
+    },
+    "candidate_hex": "4f52414e4745",
+    "recovered": 63,
+    "won": true
+  },
+  {
+    "name": "one-use-key-over-sixty-four-letters",
+    "mode": "one-time",
+    "plaintext": "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKL",
+    "key": "ZYXWVUTSRQPONMLKJIHGFEDCBAZYXWVUTSRQPONMLKJIHGFEDCBAZYXWVUTSRQPO",
+    "challenge": {
+      "input": null,
+      "ciphertext": "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ",
+      "letters": 64
+    },
+    "candidate_hex": "5a595857565554535251504f4e4d4c4b4a4948474645444342415a595857565554535251504f4e4d4c4b4a4948474645444342415a595857565554535251504f",
+    "recovered": 64,
+    "won": true
+  }
+]

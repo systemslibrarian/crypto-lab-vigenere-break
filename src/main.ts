@@ -4,6 +4,7 @@ import { createCipherPanel } from './ui/cipherPanel';
 import { createBreakWorkbench } from './ui/breakWorkbench';
 import { createExplainer } from './ui/explainer';
 import { mountKeyChallenge } from './student-challenge';
+import { readingSectionMarkup } from './reading';
 
 const app = document.getElementById('app');
 if (!app) throw new Error('#app mount point missing');
@@ -51,21 +52,29 @@ const intro = el('section', { class: 'intro' }, [
   ]),
 ]);
 
-const reading = el('section', { class: 'card sources-card' }, [
-  el('h2', { text: 'Sources & further reading' }),
-  el('p', {}, [
-    document.createTextNode('For worked Vigenère analysis, see '),
-    el('a', { href: 'https://www.cryptool.org/en/ctbook/' , target: '_blank', rel: 'noopener noreferrer', text: 'Bernhard Esslinger, Learning and Experiencing Cryptography with CrypTool and SageMath (2024), chapter 3' }),
-    document.createTextNode('. For the precise one-time-pad distinction, see '),
-    el('a', { href: 'https://www.rfc-editor.org/rfc/rfc4949#section-4', target: '_blank', rel: 'noopener noreferrer', text: 'IETF RFC 4949, Internet Security Glossary (2007), §4 “one-time pad”' }),
-    document.createTextNode(' and '),
-    el('a', { href: 'https://onlinelibrary.wiley.com/doi/10.1002/j.1538-7305.1949.tb00928.x', target: '_blank', rel: 'noopener noreferrer', text: 'Claude Shannon, Communication Theory of Secrecy Systems (1949)' }),
-    document.createTextNode('. For the historical distinction, see '),
-    el('a', { href: 'https://ecp.ep.liu.se/index.php/histocrypt/issue/download/18/11#page=57', target: '_blank', rel: 'noopener noreferrer', text: 'Paolo Bonavoglia, Trithemius, Bellaso, Vigenère, §§3–5' }),
-    document.createTextNode('. The displayed English quality is this demo’s ranking heuristic, not a verification or a probability.'),
-  ]),
+const challengeCallout = el('p', { class: 'challenge-callout' }, [
+  el('a', { href: '#challenge', text: '🎯 Challenge — write your own attack in Python and measure it →' }),
 ]);
 
-app.append(hero, intro, createCipherPanel(), createBreakWorkbench(), createExplainer(), reading);
+const cipherPanel = createCipherPanel();
+cipherPanel.id = 'vigenere-cipher';
+const workbench = createBreakWorkbench();
+workbench.id = 'vigenere-workbench';
+const explainer = createExplainer();
+explainer.id = 'vigenere-explainer';
+const challenge = el('section', { id: 'challenge', 'aria-label': 'Challenge' });
+
+app.append(hero, challengeCallout, intro, cipherPanel, workbench, explainer, challenge);
 mountKeyChallenge(app);
-app.append(reading); // keep the sources card last
+
+const reading = document.getElementById('lecture-reading');
+if (!reading) throw new Error('Missing Further reading section.');
+reading.innerHTML = readingSectionMarkup();
+
+const redirectLegacyChallengeHash = (): void => {
+  if (location.hash !== '#attack-challenge' && location.hash !== '#student-adversary') return;
+  history.replaceState(null, '', '#challenge');
+  challenge.scrollIntoView({ block: 'start' });
+};
+redirectLegacyChallengeHash();
+window.addEventListener('hashchange', redirectLegacyChallengeHash);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { decodeState, encodeState, type WorkbenchState } from './urlState';
+import { decodeState, encodeState, encodeStatePreservingShare, type WorkbenchState } from './urlState';
 
 const base: WorkbenchState = {
   sampleId: 'declaration',
@@ -48,5 +48,12 @@ describe('URL state encode/decode', () => {
   it('normalises out-of-range overrides into 0..25', () => {
     const d = decodeState('#ov=0.30-1.-5');
     expect(d.shiftOverrides![0]).toBe(4); // 30 mod 26
+  });
+
+  it('preserves the Challenge runner share value as opaque fragment data', () => {
+    const encoded = encodeStatePreservingShare(base, '#share=v1.a%2Bb%2Fc');
+    const params = new URLSearchParams(encoded);
+    expect(params.has('s')).toBe(false);
+    expect(params.get('share')).toBe('v1.a+b/c');
   });
 });

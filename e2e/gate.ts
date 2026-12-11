@@ -241,8 +241,10 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   // Everything below is mounted by `src/main.ts`, so a navigation that resolves
   // proves nothing.
   await expect(page.locator('#app .cl-hero-title')).toHaveText('Vigenère Break');
-  await expect(page.locator('#app section.card')).toHaveCount(4);
-  await expect(page.getByRole('heading', { name: 'Sources & further reading' })).toBeVisible();
+  // The three original exhibit cards remain; the standardized Challenge has
+  // its own exact structure and is asserted by student-challenge.spec.ts.
+  await expect(page.locator('#app section.card')).toHaveCount(3);
+  await expect(page.getByRole('heading', { name: 'Further reading' })).toBeVisible();
 
   // ── Cipher panel defaults ────────────────────────────────────────────────
   await expect(page.locator('#cipher-input')).toHaveValue(
@@ -929,7 +931,7 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
 
   // A keyword the normaliser refuses: the `role="alert"` error in `--alarm`.
   await page.locator('#cipher-key').fill('K3Y');
-  await expect(page.locator('p[role="alert"]')).not.toBeEmpty();
+  await expect(page.locator('#vigenere-cipher p[role="alert"]')).not.toBeEmpty();
   // Scoped to the cipher panel deliberately: the explainer builds a `.strip` of
   // its own out of the same class, so an unscoped `.strip .cell` counts 22 cells
   // that have nothing to do with the keyword being refused.
@@ -937,7 +939,7 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await scanAt('invalid keyword refused, alert shown');
 
   await page.locator('#cipher-key').fill('LIBERTY');
-  await expect(page.locator('p[role="alert"]')).toBeEmpty();
+  await expect(page.locator('#vigenere-cipher p[role="alert"]')).toBeEmpty();
 
   // The empty-input branch, which replaces the whole output block with a hint.
   await page.locator('#cipher-input').fill('');

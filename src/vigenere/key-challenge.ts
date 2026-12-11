@@ -1,5 +1,5 @@
 /**
- * Key-recovery challenge for the student Attack Challenge (GAME-SEARCH).
+ * Key-recovery game for the student Challenge (GAME-SEARCH).
  *
  * Each game draws a fresh English-like plaintext, a fresh random key, and
  * returns only the ciphertext. The program returns a key; it wins when
@@ -52,6 +52,14 @@ export function makeDraw(platform: KeyPlatform): (bound: number) => number {
 
 export interface KeyInstance { readonly plaintext: string; readonly key: string; readonly ciphertext: string }
 
+export function encryptLetters(plaintext: string, key: string): string {
+  let ciphertext = '';
+  for (let i = 0; i < plaintext.length; i++) {
+    ciphertext += String.fromCharCode(65 + ((plaintext.charCodeAt(i) - 65 + key.charCodeAt(i % key.length) - 65) % 26));
+  }
+  return ciphertext;
+}
+
 export function sampleInstance(mode: KeyMode, draw: (bound: number) => number): KeyInstance {
   const spec = KEY_SPECS[mode];
   let plaintext = '';
@@ -60,10 +68,7 @@ export function sampleInstance(mode: KeyMode, draw: (bound: number) => number): 
   const length = spec.minKey + draw(spec.maxKey - spec.minKey + 1);
   let key = '';
   for (let i = 0; i < length; i++) key += String.fromCharCode(65 + draw(26));
-  let ciphertext = '';
-  for (let i = 0; i < plaintext.length; i++) {
-    ciphertext += String.fromCharCode(65 + ((plaintext.charCodeAt(i) - 65 + key.charCodeAt(i % key.length) - 65) % 26));
-  }
+  const ciphertext = encryptLetters(plaintext, key);
   return { plaintext, key, ciphertext };
 }
 
@@ -77,10 +82,12 @@ export function lettersRecovered(instance: KeyInstance, candidate: string): numb
   return ok;
 }
 
-export async function createKeyChallenge(mode: KeyMode, platform: KeyPlatform = webPlatform): Promise<StudentGame<string>> {
+export async function createKeyChallenge(mode: KeyMode, platform: KeyPlatform = webPlatform): Promise<StudentGame<Uint8Array>> {
   if (!Object.hasOwn(KEY_SPECS, mode)) throw new TypeError('Unknown construction.');
   const instance = sampleInstance(mode, makeDraw(platform));
   const transcript: StudentQuery[] = [];
+  let used = 0;
+  let pending = 0;
   let closed = false;
   let failure: Error | undefined;
   const fail = (cause: unknown): never => {
@@ -91,34 +98,49 @@ export async function createKeyChallenge(mode: KeyMode, platform: KeyPlatform = 
     if (failure) throw failure;
     if (closed) throw new Error('This game is already closed.');
   };
-  const parseResult = (raw: unknown): string => {
+  const parseResult = (raw: unknown): Uint8Array => {
     checkOpen();
-    if (typeof raw !== 'string' || !/^[A-Z]+$/.test(raw) || raw.length > instance.ciphertext.length) {
-      return fail(new TypeError(`Return the key as a string of 1 to ${instance.ciphertext.length} capital letters A-Z.`));
+    if (!(raw instanceof Uint8Array) || raw.length < 1 || raw.length > instance.ciphertext.length || raw.some((byte) => byte < 65 || byte > 90)) {
+      return fail(new TypeError(`recover(oracle) must return 1 to ${instance.ciphertext.length} ASCII bytes A-Z.`));
     }
-    return raw;
+    return raw.slice();
   };
   return {
     oracles: Object.freeze({
       challenge: async (raw: unknown) => {
-        checkOpen();
-        if (raw !== null) return fail(new TypeError('Call challenge(null).'));
-        if (transcript.length === 0) transcript.push({ method: 'challenge', input: 'null', output: `${instance.ciphertext.slice(0, 60)}… (${instance.ciphertext.length} letters)` });
-        return { ciphertext: instance.ciphertext, letters: instance.ciphertext.length };
+        let began = false;
+        try {
+          checkOpen();
+          if (raw !== null) throw new TypeError('Call challenge(None).');
+          if (used !== 0) throw new RangeError('This game allows exactly one challenge query.');
+          used += 1;
+          pending += 1;
+          began = true;
+          await Promise.resolve();
+          checkOpen();
+          transcript.push({ method: 'challenge', input: 'None', output: `${instance.ciphertext.slice(0, 60)}… (${instance.ciphertext.length} letters)` });
+          return { ciphertext: instance.ciphertext, letters: instance.ciphertext.length };
+        } catch (error) {
+          return fail(error);
+        } finally {
+          if (began) pending -= 1;
+        }
       },
     }),
     parseResult,
-    finish: (answer: string) => {
-      const key = parseResult(answer);
+    finish: (answer: Uint8Array) => {
+      const keyBytes = parseResult(answer);
+      if (pending !== 0) return fail(new Error('Await the challenge query before returning an answer.'));
+      const key = String.fromCharCode(...keyBytes);
       closed = true;
       const recovered = lettersRecovered(instance, key);
       const won = recovered === instance.ciphertext.length;
       return {
         won,
         title: won ? 'Plaintext recovered exactly' : 'Not the key',
-        detail: `Your key ${key.length > 40 ? key.slice(0, 40) + '…' : key} decrypts ${recovered} of ${instance.ciphertext.length} letters correctly. The key was ${instance.key.length > 40 ? instance.key.slice(0, 40) + '…' : instance.key} (length ${instance.key.length}).`,
+        detail: `Your ${key.length}-byte candidate decrypts ${recovered} of ${instance.ciphertext.length} letters correctly.`,
         queries: transcript.map((q) => ({ ...q })),
-        record: { construction: mode, keyLength: instance.key.length, answerLength: key.length, recovered, key: instance.key, plaintext: instance.plaintext },
+        record: { construction: mode, answerLength: key.length, recovered, challenges: used },
       };
     },
     dispose: () => { closed = true; },
