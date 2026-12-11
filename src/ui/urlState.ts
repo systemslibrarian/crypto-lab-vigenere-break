@@ -50,11 +50,13 @@ export function decodeState(hash: string): Partial<WorkbenchState> {
   return out;
 }
 
-/** Keep the shared Challenge runner's opaque source fragment while updating
- * this lab's independent workbench state. The runner remains the sole owner of
- * the `share` value and its encoding. */
+/** Keep Challenge-owned fragments while updating this lab's independent
+ * workbench state. The shared runner remains the sole owner of `share` and the
+ * page entry point owns both current and legacy Challenge anchors. */
 export function encodeStatePreservingShare(s: WorkbenchState, currentHash: string): string {
-  const share = new URLSearchParams(currentHash.replace(/^#/, '')).get('share');
+  const raw = currentHash.replace(/^#/, '');
+  if (raw === 'challenge' || raw === 'attack-challenge' || raw === 'student-adversary') return raw;
+  const share = new URLSearchParams(raw).get('share');
   // The shared runner intentionally expects `#share=` to own the fragment.
   // Do not append workbench keys to that opaque payload.
   if (share !== null) return new URLSearchParams({ share }).toString();

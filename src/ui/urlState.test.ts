@@ -56,4 +56,10 @@ describe('URL state encode/decode', () => {
     expect(params.has('s')).toBe(false);
     expect(params.get('share')).toBe('v1.a+b/c');
   });
+
+  it('preserves current and legacy Challenge anchors until the entry point handles them', () => {
+    for (const anchor of ['challenge', 'attack-challenge', 'student-adversary']) {
+      expect(encodeStatePreservingShare(base, `#${anchor}`)).toBe(anchor);
+    }
+  });
 });

@@ -1,10 +1,10 @@
 {
-  "recordedAt": "2026-12-11T11:33:36.654Z",
+  "recordedAt": "2026-12-11T11:43:09.978Z",
   "baselinePassed": 14,
   "baselineBuildPassed": true,
   "baselineBundle": {
-    "file": "index-Dk-dNjyJ.js",
-    "sha256": "5951475c584f4f54314fead99e50680894dcd7d5ba9c348d2ef925b7486c46dc"
+    "file": "index-BkKyWyPz.js",
+    "sha256": "3bd67625f2aaeca96f4eca04d983b0e51aba43414732b3cb2c73de5d91c94ad9"
   },
   "validationCommand": "npm run build",
   "sources": {
@@ -23,7 +23,7 @@
       "name": "near-miss keys accepted",
       "owner": "key-recovery game mechanics wins only when the key decrypts every letter: one wrong key letter loses",
       "failureMessages": [
-        "AssertionError: expected true to be false // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/vigenere-break-challenge-mutations-RH4M2z/src/vigenere/key-challenge.test.ts:91:30\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected true to be false // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/vigenere-break-challenge-mutations-DfYDwf/src/vigenere/key-challenge.test.ts:91:30\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "the worked program meets the predictions short keys: success about 0.94",
@@ -32,8 +32,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-D5BV2hKb.js",
-        "sha256": "8ee5e1667944f42a11a8fbc9eb8b2e0f2accacd6f37b2171ca0e796734ff0e90"
+        "file": "index-DoLM-l50.js",
+        "sha256": "941daaf979ba7f18bb873a2d0907b5c3334de48f8667db385dba749e6cd1ce80"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -45,7 +45,7 @@
       "name": "recovered letters counted against the ciphertext",
       "owner": "key-recovery game mechanics counts recovered letters against the plaintext, not the ciphertext",
       "failureMessages": [
-        "AssertionError: expected +0 to be 3 // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/vigenere-break-challenge-mutations-RH4M2z/src/vigenere/key-challenge.test.ts:103:41\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCa"
+        "AssertionError: expected +0 to be 3 // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/vigenere-break-challenge-mutations-DfYDwf/src/vigenere/key-challenge.test.ts:103:41\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCa"
       ],
       "otherFailures": [
         "key-recovery game mechanics reproduces the shared browser/Python oracle fixtures",
@@ -57,8 +57,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-uIOqgfjV.js",
-        "sha256": "9114385f8fc6bfcbd85c72baff6ad448039372d6977fbcdec121b21445eb9fa1"
+        "file": "index-DJeiZlmx.js",
+        "sha256": "5aeb016b4b0b293c1ff10f3fffe42c367556d208d30ce8041547a526954931b0"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -70,14 +70,14 @@
       "name": "longest key length never drawn",
       "owner": "key-recovery game mechanics draws key lengths across each exercise’s whole range, and only within it",
       "failureMessages": [
-        "AssertionError: expected [ 3, 4, 5 ] to deeply equal [ 3, 4, 5, 6 ]\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/vigenere-break-challenge-mutations-RH4M2z/src/vigenere/key-challenge.test.ts:64:50\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at "
+        "AssertionError: expected [ 3, 4, 5 ] to deeply equal [ 3, 4, 5, 6 ]\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/vigenere-break-challenge-mutations-DfYDwf/src/vigenere/key-challenge.test.ts:64:50\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at "
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-BDQnghTp.js",
-        "sha256": "e29c49f4e8e89e1f03e3218dead6897d58a895762228610279a0b4858c1ea829"
+        "file": "index-DVfPYpCf.js",
+        "sha256": "d48e05f8e9b9b722542af86ca95ec6a993819b4ad943021729f130c0ade1e46c"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -89,7 +89,7 @@
       "name": "long exercise draws short keys",
       "owner": "key-recovery game mechanics draws key lengths across each exercise’s whole range, and only within it",
       "failureMessages": [
-        "AssertionError: expected [ 3, 4, 5, 6 ] to deeply equal [ 12, 13, 14, 15, 16 ]\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/vigenere-break-challenge-mutations-RH4M2z/src/vigenere/key-challenge.test.ts:64:50\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymou"
+        "AssertionError: expected [ 3, 4, 5, 6 ] to deeply equal [ 12, 13, 14, 15, 16 ]\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/vigenere-break-challenge-mutations-DfYDwf/src/vigenere/key-challenge.test.ts:64:50\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymou"
       ],
       "otherFailures": [
         "the worked program meets the predictions long keys: success about 0.54"
@@ -97,8 +97,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-FxNFQjpR.js",
-        "sha256": "43a26807bb8307e0497f451a974359e988a8484eeccc26b79fa8ad1147e67e65"
+        "file": "index-D13vJyMd.js",
+        "sha256": "0c560f430b89edac1ecefd178502ade8a48b18a2ff8583df05465976b789681b"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -110,7 +110,7 @@
       "name": "one-time control secretly uses a short key",
       "owner": "the worked program meets the predictions one-time key: the program never succeeds",
       "failureMessages": [
-        "AssertionError: expected 0.9 to be +0 // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/vigenere-break-challenge-mutations-RH4M2z/src/vigenere/key-challenge.test.ts:147:63\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected 0.9 to be +0 // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/vigenere-break-challenge-mutations-DfYDwf/src/vigenere/key-challenge.test.ts:147:63\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "key-recovery game mechanics draws key lengths across each exercise’s whole range, and only within it"
@@ -118,8 +118,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-CMF_DNLT.js",
-        "sha256": "f8843b9781133128d023f56b5d691baf08a4f2f0a09c5fa3d71d0fc911f5a796"
+        "file": "index-BOGfEI34.js",
+        "sha256": "c811ff409ca7200a9642c45ff5a457ee3428e10d045f12a8b6a8188b4501b322"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -131,14 +131,14 @@
       "name": "plaintext repeats across games",
       "owner": "key-recovery game mechanics plaintexts and keys are fresh in every game, and plaintext is built from the word list",
       "failureMessages": [
-        "AssertionError: expected 1 to be 30 // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/vigenere-break-challenge-mutations-RH4M2z/src/vigenere/key-challenge.test.ts:81:24\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCan"
+        "AssertionError: expected 1 to be 30 // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/vigenere-break-challenge-mutations-DfYDwf/src/vigenere/key-challenge.test.ts:81:24\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCan"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-DUsQNfGq.js",
-        "sha256": "19420c5e076e88894d39c50a5eb119a172250db19446bae635fc8b196a81bc28"
+        "file": "index-DYRi3Lgw.js",
+        "sha256": "051d1634c5f625beb8be46077ed8d93e7b6b46be4ce1974f4a0b7734c98f25f8"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -150,14 +150,14 @@
       "name": "key letters from half the alphabet",
       "owner": "key-recovery game mechanics key letters are drawn from the whole alphabet",
       "failureMessages": [
-        "AssertionError: expected 13 to be 26 // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/vigenere-break-challenge-mutations-RH4M2z/src/vigenere/key-challenge.test.ts:72:26\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCa"
+        "AssertionError: expected 13 to be 26 // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/vigenere-break-challenge-mutations-DfYDwf/src/vigenere/key-challenge.test.ts:72:26\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCa"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-B1eohITj.js",
-        "sha256": "080fc3e98caf884e21350aa0185cba204b713ce9c3fbe7a67b9cedf4f3d99aad"
+        "file": "index-gIXqUtkh.js",
+        "sha256": "9746d6aff7c6e705fb952685e960000454478ae5480b313ecbee1e9c948e859d"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -169,7 +169,7 @@
       "name": "encryption subtracts the key",
       "owner": "key-recovery game mechanics encrypts c_i = p_i + k_(i mod L) mod 26 over 300 generated letters",
       "failureMessages": [
-        "AssertionError: expected 7 to be 3 // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/vigenere-break-challenge-mutations-RH4M2z/src/vigenere/key-challenge.test.ts:54:50\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCanc"
+        "AssertionError: expected 7 to be 3 // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/vigenere-break-challenge-mutations-DfYDwf/src/vigenere/key-challenge.test.ts:54:50\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCanc"
       ],
       "otherFailures": [
         "key-recovery game mechanics reproduces the shared browser/Python oracle fixtures",
@@ -179,8 +179,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-mrKrAM-j.js",
-        "sha256": "f0820543996a12cdff439e09bfc3b89918c46ad0d2f7e4f9e76352e891a183ed"
+        "file": "index-CKxrcuGP.js",
+        "sha256": "4598d21a9b36f7977a133db26acdac00eeed70cf3c1ace7e0a18c945135118aa"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -192,7 +192,7 @@
       "name": "forgotten sticky failure",
       "owner": "key-recovery game mechanics rejects malformed keys and the failure is fatal",
       "failureMessages": [
-        "Error: promise resolved \"{ …(2) }\" instead of rejecting\n    at Assertion.__VITEST_REJECTS__ (file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at Assertion.propertyGetter (file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/chai/index.js:1696:22)\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/vigenere-break-challenge-mutations-RH4M2z/src/vigenere"
+        "Error: promise resolved \"{ …(2) }\" instead of rejecting\n    at Assertion.__VITEST_REJECTS__ (file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at Assertion.propertyGetter (file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/chai/index.js:1696:22)\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/vigenere-break-challenge-mutations-DfYDwf/src/vigenere"
       ],
       "otherFailures": [
         "key-recovery game mechanics allows exactly one awaited challenge query and keeps failures sticky"
@@ -200,8 +200,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-Cfe0Fch3.js",
-        "sha256": "add1c10ee6650c0af9bb9099ae8d4885a06376a68260c350ee3ba59b1d8514e3"
+        "file": "index-DxEOW64U.js",
+        "sha256": "0797a1638e9b34cab6be8c053d2b33467083847c5c10205dbaf44a97062b5442"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -212,8 +212,8 @@
   ],
   "restoredPassed": 14,
   "restoredBundle": {
-    "file": "index-Dk-dNjyJ.js",
-    "sha256": "5951475c584f4f54314fead99e50680894dcd7d5ba9c348d2ef925b7486c46dc"
+    "file": "index-BkKyWyPz.js",
+    "sha256": "3bd67625f2aaeca96f4eca04d983b0e51aba43414732b3cb2c73de5d91c94ad9"
   },
   "restored": true,
   "allKilled": true

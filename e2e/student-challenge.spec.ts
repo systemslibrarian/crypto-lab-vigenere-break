@@ -122,6 +122,9 @@ test('Challenge has the standard identity, order, Python entry point, redirects 
   expect(runtimeRequests).toEqual([]);
 
   for (const legacy of ['#attack-challenge', '#student-adversary']) {
+    // Force a document load: a same-document hashchange would exercise only
+    // the listener and miss an early fragment rewrite during initial render.
+    await page.goto('about:blank');
     await page.goto(`./${legacy}`);
     await expect(page.locator('#challenge')).toBeVisible();
     expect(new URL(page.url()).hash).toBe('#challenge');

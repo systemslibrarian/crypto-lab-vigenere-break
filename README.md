@@ -101,7 +101,7 @@ python3 -m unittest discover -s python/tests -v
 npm run test:student-mutations
 ```
 
-The release suite runs 100 colocated Vitest assertions across 12 files, 4
+The release suite runs 101 colocated Vitest assertions across 12 files, 4
 native Python tests, 46 browser tests (claims, accessibility, Challenge and
 Further reading), 2 publish-request controls, 6 immutable-pin checks and 9
 source mutations with changed/restored production-bundle hashes.
