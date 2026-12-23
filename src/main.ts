@@ -83,7 +83,7 @@ const strip = el('nav', { class: 'exhibit-strip', 'aria-label': 'Exhibits' }, [
   el('ol', { role: 'list' }, stripLinks.map((link) => el('li', {}, [link]))),
 ]);
 
-app.append(hero, challengeCallout, intro, strip, cipherPanel, workbench, explainer, challenge);
+app.append(hero, challengeCallout, strip, intro, cipherPanel, workbench, explainer, challenge);
 mountKeyChallenge(app);
 
 // Mark the strip link of the exhibit being read with aria-current (the accent
