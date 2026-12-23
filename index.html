@@ -143,8 +143,11 @@
     else dedupeBanner();
   })();
 </script>
-    <main id="app"></main>
-  <!-- BEGIN GENERATED FURTHER READING -->
+    <!-- The page column: <main> and the end of the page (Further reading, Related demos and the
+         scripture footer, in that order) share one content column. -->
+    <div class="page-column">
+      <main id="app"></main>
+      <!-- BEGIN GENERATED FURTHER READING -->
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
@@ -165,7 +168,7 @@
   </section>
 
 <!-- END GENERATED FURTHER READING -->
-  <!-- BEGIN GENERATED RELATED DEMOS -->
+      <!-- BEGIN GENERATED RELATED DEMOS -->
 
 <nav class="related-demos" aria-labelledby="related-demos-title">
     <h2 id="related-demos-title">Related demos</h2>
@@ -178,9 +181,10 @@
   </nav>
 
 <!-- END GENERATED RELATED DEMOS -->
-    <footer class="scripture-footer">
-      <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
-    </footer>
+      <footer class="scripture-footer">
+        <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+      </footer>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

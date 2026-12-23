@@ -7,6 +7,8 @@ import { mountKeyChallenge } from './student-challenge';
 
 const app = document.getElementById('app');
 if (!app) throw new Error('#app mount point missing');
+// Read before the workbench starts: it writes its own state into the URL fragment.
+const initialHash = location.hash;
 
 // Hero header (fleet standard) — the page's single <h1>, a spec subtitle, a
 // one-sentence "what you'll do" description, and a "why it matters" box.
@@ -63,8 +65,50 @@ const explainer = createExplainer();
 explainer.id = 'vigenere-explainer';
 const challenge = el('section', { id: 'challenge', 'aria-label': 'Challenge' });
 
-app.append(hero, challengeCallout, intro, cipherPanel, workbench, explainer, challenge);
+// The exhibit strip (shared layout): one numbered link per exhibit, Challenge
+// last. The number is aria-hidden, so each link is named by its title alone.
+const exhibits: readonly (readonly [HTMLElement, string])[] = [
+  [cipherPanel, 'Cipher · encrypt & decrypt'],
+  [workbench, 'Break workbench · cryptanalysis'],
+  [explainer, 'Why Vigenère fails · replay'],
+  [challenge, 'Challenge'],
+];
+const stripLinks = exhibits.map(([section, title], i) =>
+  el('a', { class: 'exhibit-strip-item', href: `#${section.id}` }, [
+    el('span', { class: 'exhibit-strip-num', 'aria-hidden': 'true', text: String(i + 1).padStart(2, '0') }),
+    ` ${title}`,
+  ]),
+);
+const strip = el('nav', { class: 'exhibit-strip', 'aria-label': 'Exhibits' }, [
+  el('ol', { role: 'list' }, stripLinks.map((link) => el('li', {}, [link]))),
+]);
+
+app.append(hero, challengeCallout, intro, strip, cipherPanel, workbench, explainer, challenge);
 mountKeyChallenge(app);
+
+// Mark the strip link of the exhibit being read with aria-current (the accent
+// underline): the last exhibit whose top has passed a line just under the top bar.
+let stripFrame = 0;
+const markCurrentExhibit = (): void => {
+  stripFrame = 0;
+  const line = (document.querySelector('.cl-topbar')?.getBoundingClientRect().bottom ?? 0) + 32;
+  let current = -1;
+  exhibits.forEach(([section], i) => {
+    if (section.getBoundingClientRect().top <= line) current = i;
+  });
+  stripLinks.forEach((link, i) => {
+    if (i === current) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  });
+};
+const scheduleStripMark = (): void => {
+  if (!stripFrame) stripFrame = requestAnimationFrame(markCurrentExhibit);
+};
+window.addEventListener('scroll', scheduleStripMark, { passive: true });
+window.addEventListener('resize', scheduleStripMark);
+markCurrentExhibit();
+// A shared link to an exhibit (#vigenere-workbench, ...) still lands on it.
+exhibits.find(([section]) => section !== challenge && `#${section.id}` === initialHash)?.[0].scrollIntoView({ block: 'start' });
 
 const redirectLegacyChallengeHash = (): void => {
   if (location.hash !== '#attack-challenge' && location.hash !== '#student-adversary') return;
