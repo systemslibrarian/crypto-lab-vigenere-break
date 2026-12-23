@@ -1,7 +1,22 @@
 import { mountStudentWorkspace, type StudentExercise } from 'crypto-lab-hidden-bit/experiments';
 import 'crypto-lab-hidden-bit/experiments/style.css';
 import { createKeyChallenge, type KeyMode } from './vigenere/key-challenge';
-import { withReading } from './reading';
+
+/** The Challenge card's reading notes and links, as the shared withReadingNotes helper wrote them
+ * before the Further reading list moved to src/reading.json (each source is listed there for the
+ * Challenge too). */
+const CHALLENGE_READING_NOTES: readonly string[] = [
+  'Read: Klaus Pommerening, “Kasiski’s Test: Couldn’t the Repetitions be by Accident?,” Cryptologia, vol. 30, no. 4, 2006, pp. 346–352. Candidate periods and their multiples can both create useful columns, so the worked threshold is a bounded heuristic.',
+  'Read: C. E. Shannon, “Communication Theory of Secrecy Systems*,” Bell System Technical Journal, vol. 28, no. 4, 1949, pp. 656–715. Section ten supplies the ideal one-use secrecy control; it preserves the plaintext prior rather than making every guess literally impossible.',
+  'Read: Mark Stamp, Fabio Di Troia, Miles Stamp and Jasper Huang, “Hidden Markov Models for Vigenère Cryptanalysis,” Linköping Electronic Conference Proceedings, vol. 149, HistoCrypt 2018, 2018, pp. 39–46. The reported rates belong to this exact program and generated-text distribution, not to every Vigenère attack.',
+  'Read: Christian Millichap, Yeeka Yau, Alyssa Pate and Morgan Carns, “Modifying twist algorithms for determining the key length of a Vigenère cipher,” Cryptologia, vol. 48, no. 6, 2024, pp. 558–573. The worked search range and first-threshold rule are program choices, not a uniqueness theorem for the recovered period.',
+];
+const CHALLENGE_READING_LINKS: readonly { readonly href: string; readonly label: string }[] = [
+  { href: 'https://doi.org/10.1080/01611190600803819', label: 'Pommerening (Cryptologia 2006), via its DOI' },
+  { href: 'https://doi.org/10.1002/j.1538-7305.1949.tb00928.x', label: 'Shannon (1949), via its DOI' },
+  { href: 'https://ep.liu.se/en/conference-article.aspx?Article_No=11&issue=149&series=ecp', label: 'Stamp et al. (HistoCrypt 2018), official source (no DOI)' },
+  { href: 'https://doi.org/10.1080/01611194.2023.2275583', label: 'Millichap et al. (Cryptologia 2024), via its DOI' },
+];
 
 /** Index of coincidence for the period, chi-squared for each shift. */
 export const IOC_CHI_ATTACK = `async function recover(oracle) {
@@ -123,12 +138,14 @@ function exercise(
       kind: 'recovery',
       explanation: 'Each trial samples a fresh generated plaintext and fresh key; success requires a candidate key that decrypts all 300 letters exactly.',
     },
-    card: withReading('challenge', {
+    card: {
       construction: label,
       game: 'Receive one ciphertext of 300 generated English letters and return an A–Z key whose repeating keystream decrypts every letter exactly.',
       budget: 'Exactly one challenge query is available per trial. The plaintext and key remain private.',
       predict: prediction,
-    }),
+      notes: [...CHALLENGE_READING_NOTES],
+      links: [...CHALLENGE_READING_LINKS],
+    },
     starter,
     python: { starter: PYTHON_STARTER, apiHint: pythonApiHint },
     worked: {

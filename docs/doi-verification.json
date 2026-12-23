@@ -1,0 +1,144 @@
+{
+  "checkedUtc": "2026-12-23",
+  "scope": "One record per DOI entry in src/reading.json. Metadata from OpenAlex (Crossref and doi.org cannot be fetched from the checking machine); title, year and first author compared with the Master Catalog row named by catalogId.",
+  "records": [
+    {
+      "doi": "10.3384/ecp2020171007",
+      "title": "Trithemius, Bellaso, Vigenère – Origins of the Polyalphabetic Ciphers",
+      "authors": [
+        "Paolo Bonavoglia"
+      ],
+      "year": 2020,
+      "venue": "Linköping electronic conference proceedings",
+      "pages": "46–51",
+      "catalogId": "CM056",
+      "citation": "Paolo Bonavoglia, “Trithemius, Bellaso, Vigenère – Origins of the Polyalphabetic Ciphers,” Linköping Electronic Conference Proceedings, vol. 171, HistoCrypt 2020, 2020, pp. 46–51.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.3384/ecp2020171007",
+      "catalogYearAtCheck": 2020,
+      "catalogIdentityStatus": "Existing entry. DOI, title, year and first author Paolo Bonavoglia matched the Master Catalog row; OpenAlex abstract checked against the note.",
+      "volume": "171"
+    },
+    {
+      "doi": "10.1080/01611190600803819",
+      "title": "Kasiski's Test: Couldn't the Repetitions be by Accident?",
+      "authors": [
+        "Klaus Pommerening"
+      ],
+      "year": 2006,
+      "venue": "Cryptologia",
+      "pages": "346–352",
+      "catalogId": "CL22171",
+      "citation": "Klaus Pommerening, “Kasiski’s Test: Couldn’t the Repetitions be by Accident?,” Cryptologia, vol. 30, no. 4, 2006, pp. 346–352.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1080/01611190600803819",
+      "catalogYearAtCheck": 2006,
+      "catalogIdentityStatus": "Existing entry. DOI, title, year and first author Klaus Pommerening matched the Master Catalog row; OpenAlex abstract checked against the notes.",
+      "volume": "30",
+      "issue": "4"
+    },
+    {
+      "doi": "10.1080/0161-119491882928",
+      "title": "AN ALGORITHM FOR THE COMPLETE AUTOMATED CRYPTANALYSIS OF PERIODIC POLYALPHABETIC SUBSTITUTION CIPHERS",
+      "authors": [
+        "John C. King"
+      ],
+      "year": 1994,
+      "venue": "Cryptologia",
+      "pages": "332–355",
+      "catalogId": "CL24722",
+      "citation": "John C. King, “An Algorithm for the Complete Automated Cryptanalysis of Periodic Polyalphabetic Substitution Ciphers,” Cryptologia, vol. 18, no. 4, 1994, pp. 332–355.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1080/0161-119491882928",
+      "catalogYearAtCheck": 1994,
+      "catalogIdentityStatus": "New entry. DOI, title, year and first author John C. King matched the Master Catalog row; the note follows the OpenAlex abstract (period from index-of-coincidence calculations, then probabilistic relaxation for the alphabets, demonstrated on Vigenère ciphers).",
+      "volume": "18",
+      "issue": "4"
+    },
+    {
+      "doi": "10.1002/j.1538-7305.1949.tb00928.x",
+      "title": "Communication Theory of Secrecy Systems",
+      "authors": [
+        "Claude E. Shannon"
+      ],
+      "year": 1949,
+      "venue": "Bell System Technical Journal",
+      "pages": "656–715",
+      "catalogId": "TP021",
+      "citation": "C. E. Shannon, “Communication Theory of Secrecy Systems*,” Bell System Technical Journal, vol. 28, no. 4, 1949, pp. 656–715.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1002/j.1538-7305.1949.tb00928.x",
+      "catalogYearAtCheck": 1949,
+      "catalogIdentityStatus": "Existing entry. DOI, title, year and first author Claude E. Shannon matched the Master Catalog row; the citation keeps the asterisk the earlier review recorded.",
+      "volume": "28",
+      "issue": "4"
+    },
+    {
+      "doi": "10.1080/01611194.2023.2275583",
+      "title": "Modifying twist algorithms for determining the key length of a Vigenère cipher",
+      "authors": [
+        "Christian Millichap",
+        "Yeeka Yau",
+        "Alyssa Pate",
+        "Morgan Carns"
+      ],
+      "year": 2023,
+      "venue": "Cryptologia",
+      "pages": "558–573",
+      "catalogId": "ARX-2309.15240v1",
+      "citation": "Christian Millichap, Yeeka Yau, Alyssa Pate and Morgan Carns, “Modifying twist algorithms for determining the key length of a Vigenère cipher,” Cryptologia, vol. 48, no. 6, 2024, pp. 558–573.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1080/01611194.2023.2275583",
+      "catalogYearAtCheck": 2023,
+      "catalogIdentityStatus": "Existing entry. Published Cryptologia version of the arXiv preprint in the Master Catalog row (same title and first author Christian Millichap); OpenAlex dates the DOI 2023 (online), the citation keeps the printed volume 48, 2024.",
+      "volume": "48",
+      "issue": "6"
+    },
+    {
+      "doi": "10.1080/01611190802336097",
+      "title": "Breaking Short Vigenère Ciphers",
+      "authors": [
+        "Tobias Schrödel"
+      ],
+      "year": 2008,
+      "venue": "Cryptologia",
+      "pages": "334–347",
+      "catalogId": "CL22751",
+      "citation": "Tobias Schrödel, “Breaking Short Vigenère Ciphers,” Cryptologia, vol. 32, no. 4, 2008, pp. 334–347.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1080/01611190802336097",
+      "catalogYearAtCheck": 2008,
+      "catalogIdentityStatus": "New entry. DOI, title, year and first author Tobias Schrödel matched the Master Catalog row; the note follows the OpenAlex abstract (Kasiski and the index of coincidence need enough ciphertext; logic, reverse digram frequency and language properties narrow the key space).",
+      "volume": "32",
+      "issue": "4"
+    },
+    {
+      "doi": "10.17487/RFC4949",
+      "title": "Internet Security Glossary, Version 2",
+      "authors": [
+        "Robert W. Shirey"
+      ],
+      "year": 2007,
+      "catalogId": null,
+      "citation": "R. Shirey, “Internet Security Glossary, Version 2,” RFC 4949, IETF, August 2007, §4 “one-time pad”.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.17487/RFC4949",
+      "catalogIdentityStatus": "Existing entry from the README source list, now with its DOI. Not in the Master Catalog; OpenAlex title, year and author R. W. Shirey match the citation."
+    },
+    {
+      "doi": "10.17487/RFC8439",
+      "title": "ChaCha20 and Poly1305 for IETF Protocols",
+      "authors": [
+        "Y. Nir",
+        "A. Langley"
+      ],
+      "year": 2018,
+      "catalogId": "CL18605",
+      "citation": "Y. Nir and A. Langley, “ChaCha20 and Poly1305 for IETF Protocols,” RFC 8439, IETF, June 2018.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.17487/RFC8439",
+      "catalogYearAtCheck": 2018,
+      "catalogIdentityStatus": "Existing entry from the README source list, now with its DOI. DOI, title, year and first author Yoav Nir matched the Master Catalog row."
+    }
+  ]
+}

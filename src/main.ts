@@ -4,7 +4,6 @@ import { createCipherPanel } from './ui/cipherPanel';
 import { createBreakWorkbench } from './ui/breakWorkbench';
 import { createExplainer } from './ui/explainer';
 import { mountKeyChallenge } from './student-challenge';
-import { readingSectionMarkup } from './reading';
 
 const app = document.getElementById('app');
 if (!app) throw new Error('#app mount point missing');
@@ -66,10 +65,6 @@ const challenge = el('section', { id: 'challenge', 'aria-label': 'Challenge' });
 
 app.append(hero, challengeCallout, intro, cipherPanel, workbench, explainer, challenge);
 mountKeyChallenge(app);
-
-const reading = document.getElementById('lecture-reading');
-if (!reading) throw new Error('Missing Further reading section.');
-reading.innerHTML = readingSectionMarkup();
 
 const redirectLegacyChallengeHash = (): void => {
   if (location.hash !== '#attack-challenge' && location.hash !== '#student-adversary') return;

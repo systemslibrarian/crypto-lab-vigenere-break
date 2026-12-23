@@ -42,12 +42,6 @@ npm install
 npm run dev
 ```
 
-## Related Demos
-- [crypto-lab-dead-sea-cipher](https://systemslibrarian.github.io/crypto-lab-dead-sea-cipher/) — substitution, Vigenère, and Atbash classical ciphers in one place.
-- [crypto-lab-enigma-forge](https://systemslibrarian.github.io/crypto-lab-enigma-forge/) — another historical cipher and its mechanized break (the Bombe).
-- [crypto-lab-otp-vault](https://systemslibrarian.github.io/crypto-lab-otp-vault/) — independent uniformly random secret pad material, once per message, and the two-time-pad failure.
-- [crypto-lab-world-ciphers](https://systemslibrarian.github.io/crypto-lab-world-ciphers/) — modern symmetric block ciphers, the secure successors to classical substitution.
-
 ## Exhibits
 
 1. **Cipher · encrypt and decrypt** — apply the modern repeating-key A–Z convention and inspect its alignment.
@@ -56,18 +50,38 @@ npm run dev
 4. **Challenge** — write `recover(oracle) -> bytes` in Python and measure exact key-stream recovery across short, long and one-use keys.
 5. **Further reading** — connect each exhibit to the reviewed primary and technical sources below.
 
-## Primary Sources
+## Further Reading
 
-- **Cipher and historical framing.** Paolo Bonavoglia, “Trithemius, Bellaso, Vigenère – Origins of the Polyalphabetic Ciphers,” *Linköping Electronic Conference Proceedings*, vol. 171, HistoCrypt 2020, 2020, pp. 46–51. [doi:10.3384/ecp2020171007](https://doi.org/10.3384/ecp2020171007).
-- **Workbench statistical context.** William F. Friedman, “The Index of Coincidence and Its Applications in Cryptanalysis,” U.S. Government Printing Office, Washington, 1935. [Official NSA copy (no DOI)](https://www.nsa.gov/portals/75/documents/news-features/declassified-documents/friedman-documents/publications/folder_233/41761039080018.pdf).
-- **Workbench repetition model.** Klaus Pommerening, “Kasiski’s Test: Couldn’t the Repetitions be by Accident?,” *Cryptologia*, vol. 30, no. 4, 2006, pp. 346–352. [doi:10.1080/01611190600803819](https://doi.org/10.1080/01611190600803819).
-- **Challenge one-use control.** C. E. Shannon, “Communication Theory of Secrecy Systems*,” *Bell System Technical Journal*, vol. 28, no. 4, 1949, pp. 656–715. [doi:10.1002/j.1538-7305.1949.tb00928.x](https://doi.org/10.1002/j.1538-7305.1949.tb00928.x).
-- **Workbench language-model extension.** Mark Stamp, Fabio Di Troia, Miles Stamp and Jasper Huang, “Hidden Markov Models for Vigenère Cryptanalysis,” *Linköping Electronic Conference Proceedings*, vol. 149, HistoCrypt 2018, 2018, pp. 39–46. [Official HistoCrypt source (no DOI)](https://ep.liu.se/en/conference-article.aspx?Article_No=11&issue=149&series=ecp).
-- **Candidate-length experiments.** Christian Millichap, Yeeka Yau, Alyssa Pate and Morgan Carns, “Modifying twist algorithms for determining the key length of a Vigenère cipher,” *Cryptologia*, vol. 48, no. 6, 2024, pp. 558–573. [doi:10.1080/01611194.2023.2275583](https://doi.org/10.1080/01611194.2023.2275583).
-- **Repeating-key and heuristic-search examples.** Bernhard Esslinger, *Learning and Experiencing Cryptography with CrypTool and SageMath*, Artech House, 2024, pp. 53–55 and 85. [Official CrypTool book page (no DOI)](https://www.cryptool.org/en/ctbook/).
-- **Standards context retained from the existing lab.** R. Shirey, [RFC 4949, *Internet Security Glossary, Version 2*](https://www.rfc-editor.org/rfc/rfc4949#section-4) (IETF, August 2007), §4 “one-time pad”; Y. Nir and A. Langley, [RFC 8439, *ChaCha20 and Poly1305 for IETF Protocols*](https://www.rfc-editor.org/rfc/rfc8439.html) (IETF, June 2018).
+<!-- BEGIN GENERATED FURTHER READING -->
+
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Cipher · encrypt and decrypt, Why Vigenère fails · replay.** Paolo Bonavoglia, “Trithemius, Bellaso, Vigenère – Origins of the Polyalphabetic Ciphers,” Linköping Electronic Conference Proceedings, vol. 171, HistoCrypt 2020, 2020, pp. 46–51. [doi:10.3384/ecp2020171007](https://doi.org/10.3384/ecp2020171007). Cipher · encrypt and decrypt: Sections three through five distinguish Bellaso’s keyed tables from Vigenère’s later related material; the lab uses a modern alphabet convention. Why Vigenère fails · replay: The historical sections show why this modern repeating-key exercise should not be attributed wholesale to a single inventor.
+- **Break workbench · cryptanalysis.** William F. Friedman, “The Index of Coincidence and Its Applications in Cryptanalysis,” U.S. Government Printing Office, Washington, 1935. [Official source (no DOI)](https://www.nsa.gov/portals/75/documents/news-features/declassified-documents/friedman-documents/publications/folder_233/41761039080018.pdf). Break workbench · cryptanalysis: The saved edition supplies historical statistical context; its printed index is not the modern formula plotted by this lab.
+- **Break workbench · cryptanalysis, Why Vigenère fails · replay, Challenge.** Klaus Pommerening, “Kasiski’s Test: Couldn’t the Repetitions be by Accident?,” Cryptologia, vol. 30, no. 4, 2006, pp. 346–352. [doi:10.1080/01611190600803819](https://doi.org/10.1080/01611190600803819). Break workbench · cryptanalysis: The repetition model explains why spacings propose candidate divisors while accidental repeats remain possible. Why Vigenère fails · replay: The discussion separates causal repetitions from chance repetitions and supports treating the replay as evidence rather than proof. Challenge: Candidate periods and their multiples can both create useful columns, so the worked threshold is a bounded heuristic.
+- **Break workbench · cryptanalysis.** John C. King, “An Algorithm for the Complete Automated Cryptanalysis of Periodic Polyalphabetic Substitution Ciphers,” Cryptologia, vol. 18, no. 4, 1994, pp. 332–355. [doi:10.1080/0161-119491882928](https://doi.org/10.1080/0161-119491882928). Break workbench · cryptanalysis: A ciphertext-only attack that first computes the period from index-of-coincidence calculations and then solves the cipher alphabets by probabilistic relaxation, demonstrated on Vigenère ciphers; the workbench takes the same two steps with a simpler chi-squared score per column.
+- **Challenge.** C. E. Shannon, “Communication Theory of Secrecy Systems*,” Bell System Technical Journal, vol. 28, no. 4, 1949, pp. 656–715. [doi:10.1002/j.1538-7305.1949.tb00928.x](https://doi.org/10.1002/j.1538-7305.1949.tb00928.x). Challenge: Section ten supplies the ideal one-use secrecy control; it preserves the plaintext prior rather than making every guess literally impossible.
+- **Break workbench · cryptanalysis, Challenge.** Mark Stamp, Fabio Di Troia, Miles Stamp and Jasper Huang, “Hidden Markov Models for Vigenère Cryptanalysis,” Linköping Electronic Conference Proceedings, vol. 149, HistoCrypt 2018, 2018, pp. 39–46. [Official source (no DOI)](https://ep.liu.se/en/conference-article.aspx?Article_No=11&issue=149&series=ecp). Break workbench · cryptanalysis: The background motivates language modeling; the paper’s hidden-Markov attack is an extension and does not run in this workbench. Challenge: The reported rates belong to this exact program and generated-text distribution, not to every Vigenère attack.
+- **Break workbench · cryptanalysis, Challenge.** Christian Millichap, Yeeka Yau, Alyssa Pate and Morgan Carns, “Modifying twist algorithms for determining the key length of a Vigenère cipher,” Cryptologia, vol. 48, no. 6, 2024, pp. 558–573. [doi:10.1080/01611194.2023.2275583](https://doi.org/10.1080/01611194.2023.2275583). Break workbench · cryptanalysis: The definitions and experiments show that search range, text length, key length and candidate multiples affect period estimates. Challenge: The worked search range and first-threshold rule are program choices, not a uniqueness theorem for the recovered period.
+- **Challenge.** Tobias Schrödel, “Breaking Short Vigenère Ciphers,” Cryptologia, vol. 32, no. 4, 2008, pp. 334–347. [doi:10.1080/01611190802336097](https://doi.org/10.1080/01611190802336097). Challenge: Kasiski repetitions and the index of coincidence both need enough ciphertext, and this paper breaks short Vigenère ciphers instead by narrowing the possible keys with logic, reverse digram frequencies and language properties, a route past the thin columns that defeat the worked program in many long-key games.
+- **Cipher · encrypt and decrypt, Break workbench · cryptanalysis.** Bernhard Esslinger, Learning and Experiencing Cryptography with CrypTool and SageMath, Artech House, 2024, pp. 53–55 and 85. [Official source (no DOI)](https://www.cryptool.org/en/ctbook/). Cipher · encrypt and decrypt: Section two gives the repeating-key convention and a separate SageMath example used to check the classroom formula. Break workbench · cryptanalysis: Chapter three treats heuristic search and cost functions; the displayed English-quality score ranks candidates rather than assigning a probability.
+- **Break workbench · cryptanalysis.** R. Shirey, “Internet Security Glossary, Version 2,” RFC 4949, IETF, August 2007, §4 “one-time pad”. [doi:10.17487/RFC4949](https://doi.org/10.17487/RFC4949). Break workbench · cryptanalysis: The glossary’s “one-time pad” entry is the definition behind the long-key sample’s warning that a long but predictable repeating key is not a one-time pad.
+- **Why Vigenère fails · replay.** Y. Nir and A. Langley, “ChaCha20 and Poly1305 for IETF Protocols,” RFC 8439, IETF, June 2018. [doi:10.17487/RFC8439](https://doi.org/10.17487/RFC8439). Why Vigenère fails · replay: The modern counterpart to the repetition this replay exposes: its security considerations make a unique nonce for every ChaCha20 encryption under one key the most important requirement.
+
+<!-- END GENERATED FURTHER READING -->
 
 **Sources reviewed 15 November 2026:** [RFC 4949](https://www.rfc-editor.org/rfc/rfc4949.html) is by R. Shirey (August 2007); its glossary entries, including “one-time pad”, are in §4 “Definitions” — §6 is its normative reference, not a definition. Re-read against this lab's own code on the same date: `tallyFactors` ranks by count descending and breaks ties on the smaller factor, so a proper divisor of the key length **ties** the length on the count and is listed above it only by that tie-break — the page and the Gettysburg sample callout say so, and `src/ui/ui.test.ts` pins the wording to the tally.
+
+## Related Demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Dead Sea Cipher](https://systemslibrarian.github.io/crypto-lab-dead-sea-cipher/)
+- [Enigma Forge](https://systemslibrarian.github.io/crypto-lab-enigma-forge/)
+- [OTP Vault](https://systemslibrarian.github.io/crypto-lab-otp-vault/)
+- [World Ciphers](https://systemslibrarian.github.io/crypto-lab-world-ciphers/)
+
+<!-- END GENERATED RELATED DEMOS -->
 
 ---
 

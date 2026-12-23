@@ -144,15 +144,41 @@
   })();
 </script>
     <main id="app"></main>
-    <section class="lecture-reading" id="lecture-reading" aria-labelledby="lecture-reading-title"></section>
+  <!-- BEGIN GENERATED FURTHER READING -->
+
+<section id="further-reading" aria-labelledby="further-reading-title">
+    <h2 id="further-reading-title">Further reading</h2>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
+      <li><strong>Cipher · encrypt and decrypt, Why Vigenère fails · replay.</strong> Paolo Bonavoglia, “Trithemius, Bellaso, Vigenère – Origins of the Polyalphabetic Ciphers,” Linköping Electronic Conference Proceedings, vol. 171, HistoCrypt 2020, 2020, pp. 46–51. <a href="https://doi.org/10.3384/ecp2020171007" target="_blank" rel="noopener noreferrer">doi:10.3384/ecp2020171007</a>. Cipher · encrypt and decrypt: Sections three through five distinguish Bellaso’s keyed tables from Vigenère’s later related material; the lab uses a modern alphabet convention. Why Vigenère fails · replay: The historical sections show why this modern repeating-key exercise should not be attributed wholesale to a single inventor.</li>
+      <li><strong>Break workbench · cryptanalysis.</strong> William F. Friedman, “The Index of Coincidence and Its Applications in Cryptanalysis,” U.S. Government Printing Office, Washington, 1935. <a href="https://www.nsa.gov/portals/75/documents/news-features/declassified-documents/friedman-documents/publications/folder_233/41761039080018.pdf" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Break workbench · cryptanalysis: The saved edition supplies historical statistical context; its printed index is not the modern formula plotted by this lab.</li>
+      <li><strong>Break workbench · cryptanalysis, Why Vigenère fails · replay, Challenge.</strong> Klaus Pommerening, “Kasiski’s Test: Couldn’t the Repetitions be by Accident?,” Cryptologia, vol. 30, no. 4, 2006, pp. 346–352. <a href="https://doi.org/10.1080/01611190600803819" target="_blank" rel="noopener noreferrer">doi:10.1080/01611190600803819</a>. Break workbench · cryptanalysis: The repetition model explains why spacings propose candidate divisors while accidental repeats remain possible. Why Vigenère fails · replay: The discussion separates causal repetitions from chance repetitions and supports treating the replay as evidence rather than proof. Challenge: Candidate periods and their multiples can both create useful columns, so the worked threshold is a bounded heuristic.</li>
+      <li><strong>Break workbench · cryptanalysis.</strong> John C. King, “An Algorithm for the Complete Automated Cryptanalysis of Periodic Polyalphabetic Substitution Ciphers,” Cryptologia, vol. 18, no. 4, 1994, pp. 332–355. <a href="https://doi.org/10.1080/0161-119491882928" target="_blank" rel="noopener noreferrer">doi:10.1080/0161-119491882928</a>. Break workbench · cryptanalysis: A ciphertext-only attack that first computes the period from index-of-coincidence calculations and then solves the cipher alphabets by probabilistic relaxation, demonstrated on Vigenère ciphers; the workbench takes the same two steps with a simpler chi-squared score per column.</li>
+      <li><strong>Challenge.</strong> C. E. Shannon, “Communication Theory of Secrecy Systems*,” Bell System Technical Journal, vol. 28, no. 4, 1949, pp. 656–715. <a href="https://doi.org/10.1002/j.1538-7305.1949.tb00928.x" target="_blank" rel="noopener noreferrer">doi:10.1002/j.1538-7305.1949.tb00928.x</a>. Challenge: Section ten supplies the ideal one-use secrecy control; it preserves the plaintext prior rather than making every guess literally impossible.</li>
+      <li><strong>Break workbench · cryptanalysis, Challenge.</strong> Mark Stamp, Fabio Di Troia, Miles Stamp and Jasper Huang, “Hidden Markov Models for Vigenère Cryptanalysis,” Linköping Electronic Conference Proceedings, vol. 149, HistoCrypt 2018, 2018, pp. 39–46. <a href="https://ep.liu.se/en/conference-article.aspx?Article_No=11&amp;issue=149&amp;series=ecp" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Break workbench · cryptanalysis: The background motivates language modeling; the paper’s hidden-Markov attack is an extension and does not run in this workbench. Challenge: The reported rates belong to this exact program and generated-text distribution, not to every Vigenère attack.</li>
+      <li><strong>Break workbench · cryptanalysis, Challenge.</strong> Christian Millichap, Yeeka Yau, Alyssa Pate and Morgan Carns, “Modifying twist algorithms for determining the key length of a Vigenère cipher,” Cryptologia, vol. 48, no. 6, 2024, pp. 558–573. <a href="https://doi.org/10.1080/01611194.2023.2275583" target="_blank" rel="noopener noreferrer">doi:10.1080/01611194.2023.2275583</a>. Break workbench · cryptanalysis: The definitions and experiments show that search range, text length, key length and candidate multiples affect period estimates. Challenge: The worked search range and first-threshold rule are program choices, not a uniqueness theorem for the recovered period.</li>
+      <li><strong>Challenge.</strong> Tobias Schrödel, “Breaking Short Vigenère Ciphers,” Cryptologia, vol. 32, no. 4, 2008, pp. 334–347. <a href="https://doi.org/10.1080/01611190802336097" target="_blank" rel="noopener noreferrer">doi:10.1080/01611190802336097</a>. Challenge: Kasiski repetitions and the index of coincidence both need enough ciphertext, and this paper breaks short Vigenère ciphers instead by narrowing the possible keys with logic, reverse digram frequencies and language properties, a route past the thin columns that defeat the worked program in many long-key games.</li>
+      <li><strong>Cipher · encrypt and decrypt, Break workbench · cryptanalysis.</strong> Bernhard Esslinger, Learning and Experiencing Cryptography with CrypTool and SageMath, Artech House, 2024, pp. 53–55 and 85. <a href="https://www.cryptool.org/en/ctbook/" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Cipher · encrypt and decrypt: Section two gives the repeating-key convention and a separate SageMath example used to check the classroom formula. Break workbench · cryptanalysis: Chapter three treats heuristic search and cost functions; the displayed English-quality score ranks candidates rather than assigning a probability.</li>
+      <li><strong>Break workbench · cryptanalysis.</strong> R. Shirey, “Internet Security Glossary, Version 2,” RFC 4949, IETF, August 2007, §4 “one-time pad”. <a href="https://doi.org/10.17487/RFC4949" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC4949</a>. Break workbench · cryptanalysis: The glossary’s “one-time pad” entry is the definition behind the long-key sample’s warning that a long but predictable repeating key is not a one-time pad.</li>
+      <li><strong>Why Vigenère fails · replay.</strong> Y. Nir and A. Langley, “ChaCha20 and Poly1305 for IETF Protocols,” RFC 8439, IETF, June 2018. <a href="https://doi.org/10.17487/RFC8439" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8439</a>. Why Vigenère fails · replay: The modern counterpart to the repetition this replay exposes: its security considerations make a unique nonce for every ChaCha20 encryption under one key the most important requirement.</li>
+    </ul>
+  </section>
+
+<!-- END GENERATED FURTHER READING -->
+  <!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-dead-sea-cipher/">Dead Sea Cipher</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-enigma-forge/">Enigma Forge</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-otp-vault/">OTP Vault</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-world-ciphers/">World Ciphers</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
     <footer class="scripture-footer">
-      <p class="footer-related">
-        Related demos:
-        <a href="https://systemslibrarian.github.io/crypto-lab-dead-sea-cipher/">crypto-lab-dead-sea-cipher</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-enigma-forge/">crypto-lab-enigma-forge</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-otp-vault/">crypto-lab-otp-vault</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-world-ciphers/">crypto-lab-world-ciphers</a>
-      </p>
       <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
     </footer>
     <script type="module" src="/src/main.ts"></script>
