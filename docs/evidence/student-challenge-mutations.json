@@ -1,19 +1,19 @@
 {
-  "recordedAt": "2026-12-11T11:43:09.978Z",
-  "baselinePassed": 14,
+  "recordedAt": "2026-12-24T10:52:51.244Z",
+  "baselinePassed": 17,
   "baselineBuildPassed": true,
   "baselineBundle": {
-    "file": "index-BkKyWyPz.js",
-    "sha256": "3bd67625f2aaeca96f4eca04d983b0e51aba43414732b3cb2c73de5d91c94ad9"
+    "file": "index-BVgMtiT_.js",
+    "sha256": "e38eb591ee77e3568bb93b5a412bfc8394f520ee0cafbb2e3a6db5d7622d8ea2"
   },
   "validationCommand": "npm run build",
   "sources": {
     "src/vigenere/key-challenge.ts": "f76398fdb8521122863937b0122ebf4b7285a6c1f8c0d112fc889e01ddf0dd77"
   },
   "testsSha256": {
-    "src/vigenere/key-challenge.test.ts": "d91bcb0c2d75973e1cd97469e606bef64be11b612fce783fe55e7d48f4a0927e"
+    "src/vigenere/key-challenge.test.ts": "f934816e688e4cf3d1741561289b7337c26ec137ecd5ed142cd772e41affbd59"
   },
-  "runnerSha256": "07c8ad2a8b28abd64eafbeff251d826ea8c96c225063403b29657f4ebb48ca38",
+  "runnerSha256": "26dac00114795cfa4782dfa31356e0c79607d14e05618ff3529a28077046e3b6",
   "sharedRunner": {
     "resolved": "git+https://github.com/systemslibrarian/crypto-lab-hidden-bit.git#b70969fc88ded0ca8c983a9d1874f720072fbbd8",
     "integrity": "sha512-5S1yDr3Xif6/Ps52uUXmHxkPPZN7HIDRRDOT/iXcAAL0mqEoVEHqjWgyUPlIXJ76ZjORxd5aqcA3pzFp/V/Ozg=="
@@ -23,17 +23,18 @@
       "name": "near-miss keys accepted",
       "owner": "key-recovery game mechanics wins only when the key decrypts every letter: one wrong key letter loses",
       "failureMessages": [
-        "AssertionError: expected true to be false // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/vigenere-break-challenge-mutations-DfYDwf/src/vigenere/key-challenge.test.ts:91:30\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected true to be false // Object.is equality\n    at /tmp/vigenere-break-challenge-mutations-TbuuB9/src/vigenere/key-challenge.test.ts:92:30\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/labs/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
+        "key-recovery game mechanics decides every shared page and kit case the same way, with the same words",
         "the worked program meets the predictions short keys: success about 0.94",
         "the worked program meets the predictions long keys: success about 0.54"
       ],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-DoLM-l50.js",
-        "sha256": "941daaf979ba7f18bb873a2d0907b5c3334de48f8667db385dba749e6cd1ce80"
+        "file": "index-CQ2bvrQ3.js",
+        "sha256": "a55567f434da6b0509b4c2a68c146923233173ee2a059b973a822584ac51fe13"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -45,20 +46,21 @@
       "name": "recovered letters counted against the ciphertext",
       "owner": "key-recovery game mechanics counts recovered letters against the plaintext, not the ciphertext",
       "failureMessages": [
-        "AssertionError: expected +0 to be 3 // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/vigenere-break-challenge-mutations-DfYDwf/src/vigenere/key-challenge.test.ts:103:41\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCa"
+        "AssertionError: expected +0 to be 3 // Object.is equality\n    at /tmp/vigenere-break-challenge-mutations-TbuuB9/src/vigenere/key-challenge.test.ts:104:41\n    at file:///home/claude/labs/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/labs/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/claude/labs/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/claude/labs/crypto-lab-vigenere-brea"
       ],
       "otherFailures": [
         "key-recovery game mechanics reproduces the shared browser/Python oracle fixtures",
         "key-recovery game mechanics wins only when the key decrypts every letter: one wrong key letter loses",
         "key-recovery game mechanics accepts any key with the same keystream, such as the key written twice",
+        "key-recovery game mechanics decides every shared page and kit case the same way, with the same words",
         "the worked program meets the predictions short keys: success about 0.94",
         "the worked program meets the predictions long keys: success about 0.54"
       ],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-DJeiZlmx.js",
-        "sha256": "5aeb016b4b0b293c1ff10f3fffe42c367556d208d30ce8041547a526954931b0"
+        "file": "index-CNIPLDoP.js",
+        "sha256": "df1aa1a8e5ab4d39f99effdf5082bca0a07eaf466a5c98cb3c1345fef28ac796"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -70,14 +72,16 @@
       "name": "longest key length never drawn",
       "owner": "key-recovery game mechanics draws key lengths across each exercise’s whole range, and only within it",
       "failureMessages": [
-        "AssertionError: expected [ 3, 4, 5 ] to deeply equal [ 3, 4, 5, 6 ]\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/vigenere-break-challenge-mutations-DfYDwf/src/vigenere/key-challenge.test.ts:64:50\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at "
+        "AssertionError: expected [ 3, 4, 5 ] to deeply equal [ 3, 4, 5, 6 ]\n    at /tmp/vigenere-break-challenge-mutations-TbuuB9/src/vigenere/key-challenge.test.ts:65:50\n    at file:///home/claude/labs/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/labs/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/claude/labs/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/claude/labs/crypto-lab-vige"
       ],
-      "otherFailures": [],
+      "otherFailures": [
+        "key-recovery game mechanics decides every shared page and kit case the same way, with the same words"
+      ],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-DVfPYpCf.js",
-        "sha256": "d48e05f8e9b9b722542af86ca95ec6a993819b4ad943021729f130c0ade1e46c"
+        "file": "index-B_NbOXkj.js",
+        "sha256": "ffaa0af4dd4a725d1306a6c93b2c5d1b969244ef454b981323485b682a634753"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -89,16 +93,17 @@
       "name": "long exercise draws short keys",
       "owner": "key-recovery game mechanics draws key lengths across each exercise’s whole range, and only within it",
       "failureMessages": [
-        "AssertionError: expected [ 3, 4, 5, 6 ] to deeply equal [ 12, 13, 14, 15, 16 ]\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/vigenere-break-challenge-mutations-DfYDwf/src/vigenere/key-challenge.test.ts:64:50\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymou"
+        "AssertionError: expected [ 3, 4, 5, 6 ] to deeply equal [ 12, 13, 14, 15, 16 ]\n    at /tmp/vigenere-break-challenge-mutations-TbuuB9/src/vigenere/key-challenge.test.ts:65:50\n    at file:///home/claude/labs/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/labs/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/claude/labs/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/claude/labs/cryp"
       ],
       "otherFailures": [
+        "key-recovery game mechanics decides every shared page and kit case the same way, with the same words",
         "the worked program meets the predictions long keys: success about 0.54"
       ],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-D13vJyMd.js",
-        "sha256": "0c560f430b89edac1ecefd178502ade8a48b18a2ff8583df05465976b789681b"
+        "file": "index-O5AbUvRQ.js",
+        "sha256": "619f5189afe3b5ba9c47a1655082f8ae758326f5f8b208d6f4761ef4931d848c"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -110,16 +115,17 @@
       "name": "one-time control secretly uses a short key",
       "owner": "the worked program meets the predictions one-time key: the program never succeeds",
       "failureMessages": [
-        "AssertionError: expected 0.9 to be +0 // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/vigenere-break-challenge-mutations-DfYDwf/src/vigenere/key-challenge.test.ts:147:63\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected 0.9 to be +0 // Object.is equality\n    at /tmp/vigenere-break-challenge-mutations-TbuuB9/src/vigenere/key-challenge.test.ts:201:63\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/labs/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
-        "key-recovery game mechanics draws key lengths across each exercise’s whole range, and only within it"
+        "key-recovery game mechanics draws key lengths across each exercise’s whole range, and only within it",
+        "key-recovery game mechanics decides every shared page and kit case the same way, with the same words"
       ],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-BOGfEI34.js",
-        "sha256": "c811ff409ca7200a9642c45ff5a457ee3428e10d045f12a8b6a8188b4501b322"
+        "file": "index-DBhQ6Ks7.js",
+        "sha256": "5c2cc7968cad277bc9da343d27a1deeb530d02f08b3483c151eb570344c1122f"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -131,14 +137,16 @@
       "name": "plaintext repeats across games",
       "owner": "key-recovery game mechanics plaintexts and keys are fresh in every game, and plaintext is built from the word list",
       "failureMessages": [
-        "AssertionError: expected 1 to be 30 // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/vigenere-break-challenge-mutations-DfYDwf/src/vigenere/key-challenge.test.ts:81:24\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCan"
+        "AssertionError: expected 1 to be 30 // Object.is equality\n    at /tmp/vigenere-break-challenge-mutations-TbuuB9/src/vigenere/key-challenge.test.ts:82:24\n    at file:///home/claude/labs/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/labs/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/claude/labs/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/claude/labs/crypto-lab-vigenere-break"
       ],
-      "otherFailures": [],
+      "otherFailures": [
+        "key-recovery game mechanics decides every shared page and kit case the same way, with the same words"
+      ],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-DYRi3Lgw.js",
-        "sha256": "051d1634c5f625beb8be46077ed8d93e7b6b46be4ce1974f4a0b7734c98f25f8"
+        "file": "index-ZgUBFz6W.js",
+        "sha256": "0f9ac2b844215677d9c10ae2b3a6e14f1bc68a8fbc9cca63070f249205d93eb2"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -150,14 +158,16 @@
       "name": "key letters from half the alphabet",
       "owner": "key-recovery game mechanics key letters are drawn from the whole alphabet",
       "failureMessages": [
-        "AssertionError: expected 13 to be 26 // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/vigenere-break-challenge-mutations-DfYDwf/src/vigenere/key-challenge.test.ts:72:26\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCa"
+        "AssertionError: expected 13 to be 26 // Object.is equality\n    at /tmp/vigenere-break-challenge-mutations-TbuuB9/src/vigenere/key-challenge.test.ts:73:26\n    at file:///home/claude/labs/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/labs/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/claude/labs/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/claude/labs/crypto-lab-vigenere-brea"
       ],
-      "otherFailures": [],
+      "otherFailures": [
+        "key-recovery game mechanics decides every shared page and kit case the same way, with the same words"
+      ],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-gIXqUtkh.js",
-        "sha256": "9746d6aff7c6e705fb952685e960000454478ae5480b313ecbee1e9c948e859d"
+        "file": "index-BRTBpEvK.js",
+        "sha256": "54dcf4de2f81cb84fca2949636f949f950c44fc6b94a546575fa0462c62e0dba"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -169,18 +179,19 @@
       "name": "encryption subtracts the key",
       "owner": "key-recovery game mechanics encrypts c_i = p_i + k_(i mod L) mod 26 over 300 generated letters",
       "failureMessages": [
-        "AssertionError: expected 7 to be 3 // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/vigenere-break-challenge-mutations-DfYDwf/src/vigenere/key-challenge.test.ts:54:50\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCanc"
+        "AssertionError: expected 7 to be 3 // Object.is equality\n    at /tmp/vigenere-break-challenge-mutations-TbuuB9/src/vigenere/key-challenge.test.ts:55:50\n    at file:///home/claude/labs/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/labs/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/claude/labs/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/claude/labs/crypto-lab-vigenere-break/"
       ],
       "otherFailures": [
         "key-recovery game mechanics reproduces the shared browser/Python oracle fixtures",
         "key-recovery game mechanics wins only when the key decrypts every letter: one wrong key letter loses",
-        "key-recovery game mechanics accepts any key with the same keystream, such as the key written twice"
+        "key-recovery game mechanics accepts any key with the same keystream, such as the key written twice",
+        "key-recovery game mechanics decides every shared page and kit case the same way, with the same words"
       ],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-CKxrcuGP.js",
-        "sha256": "4598d21a9b36f7977a133db26acdac00eeed70cf3c1ace7e0a18c945135118aa"
+        "file": "index-C7BsGfBj.js",
+        "sha256": "4a310bb20ac198ab114b82cf969fb5daf18dd4392ef46980d90de17989cf2a80"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -192,28 +203,151 @@
       "name": "forgotten sticky failure",
       "owner": "key-recovery game mechanics rejects malformed keys and the failure is fatal",
       "failureMessages": [
-        "Error: promise resolved \"{ …(2) }\" instead of rejecting\n    at Assertion.__VITEST_REJECTS__ (file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at Assertion.propertyGetter (file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///Users/gmcas/repos/crypto-lab-vigenere-break/node_modules/chai/index.js:1696:22)\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/vigenere-break-challenge-mutations-DfYDwf/src/vigenere"
+        "Error: promise resolved \"{ …(2) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/labs/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/labs/crypto-lab-vigenere-break/node_modules/chai/index.js:1607:27)\n    at Object.proxyGetter [as get] (file:///home/claude/labs/crypto-lab-vigenere-break/node_modules/chai/index.js:1696:22)\n    at /tmp/vigenere-break-challenge-mutations-TbuuB9/src/vigenere/key-challenge.test.ts:112:49\n    at process.processTicksAndRejections (node:internal/"
       ],
       "otherFailures": [
-        "key-recovery game mechanics allows exactly one awaited challenge query and keeps failures sticky"
+        "key-recovery game mechanics allows exactly one awaited challenge query and keeps failures sticky",
+        "key-recovery game mechanics decides every shared page and kit case the same way, with the same words"
       ],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-DxEOW64U.js",
-        "sha256": "0797a1638e9b34cab6be8c053d2b33467083847c5c10205dbaf44a97062b5442"
+        "file": "index-CibXEEvB.js",
+        "sha256": "c506b4f02f28a687559039eaefc3fc976413497070949ed12470a6a900828022"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
         "src/vigenere/key-challenge.ts": "ef3ba5f0967f358d754cdec2ef401a9d2ff08d74587ab2b2351e8de38b498e51"
       },
       "killed": true
+    },
+    {
+      "name": "second query allowed",
+      "owner": "key-recovery game mechanics allows exactly one awaited challenge query and keeps failures sticky",
+      "failureMessages": [
+        "Error: promise resolved \"{ …(2) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/labs/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/labs/crypto-lab-vigenere-break/node_modules/chai/index.js:1607:27)\n    at Object.proxyGetter [as get] (file:///home/claude/labs/crypto-lab-vigenere-break/node_modules/chai/index.js:1696:22)\n    at /tmp/vigenere-break-challenge-mutations-TbuuB9/src/vigenere/key-challenge.test.ts:119:47\n    at process.processTicksAndRejections (node:internal/"
+      ],
+      "otherFailures": [
+        "key-recovery game mechanics decides every shared page and kit case the same way, with the same words"
+      ],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "index-BkU0O5v3.js",
+        "sha256": "74342e17432cce7c3e5d519bd49fd0c36864dbec083262c59eeb50427da71d77"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/vigenere/key-challenge.ts": "2baa35bbb5d657e46d05326c746946aec1f8994171a1aaa9873e53688dac570f"
+      },
+      "killed": true
+    },
+    {
+      "name": "small letters accepted",
+      "owner": "key-recovery game mechanics rejects malformed keys and the failure is fatal",
+      "failureMessages": [
+        "AssertionError: expected function to throw an error, but it didn't\n    at /tmp/vigenere-break-challenge-mutations-TbuuB9/src/vigenere/key-challenge.test.ts:111:43\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/labs/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": [
+        "key-recovery game mechanics decides every shared page and kit case the same way, with the same words"
+      ],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "index-DsoqY8Yh.js",
+        "sha256": "64fa8c82f35ead2aa81b3aecc4c10fbf30999020978a6390d3cdbcee39c043c2"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/vigenere/key-challenge.ts": "8d14bb7e83db278091508e34ddd8e3d51e80b822c006ed629d7be481dca3cba9"
+      },
+      "killed": true
+    },
+    {
+      "name": "301-letter key accepted",
+      "owner": "key-recovery game mechanics rejects malformed keys and the failure is fatal",
+      "failureMessages": [
+        "AssertionError: expected function to throw an error, but it didn't\n    at /tmp/vigenere-break-challenge-mutations-TbuuB9/src/vigenere/key-challenge.test.ts:111:43\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/labs/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": [
+        "key-recovery game mechanics decides every shared page and kit case the same way, with the same words"
+      ],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "index-C_fl2Grp.js",
+        "sha256": "02404aa22e024c454432827280a34a5f12b5c1771803e3490802c18ee2a12a01"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/vigenere/key-challenge.ts": "baa7d48dc9b1f3980f22904e1f67448b10e1e3c9a26128f4ea77fb9ac4b1cee7"
+      },
+      "killed": true
+    },
+    {
+      "name": "oracle hands out the key",
+      "owner": "key-recovery game mechanics gives the program the ciphertext and its length, and nothing else",
+      "failureMessages": [
+        "AssertionError: expected [ 'ciphertext', 'letters', 'key' ] to deeply equal [ 'ciphertext', 'letters' ]\n    at /tmp/vigenere-break-challenge-mutations-TbuuB9/src/vigenere/key-challenge.test.ts:172:32\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/labs/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": [
+        "key-recovery game mechanics decides every shared page and kit case the same way, with the same words"
+      ],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "index-C6Q6X6dN.js",
+        "sha256": "221a9130c0b4ff4977f2d2ee909d739d6e133e5dd86b9da295cb368991c1b8a5"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/vigenere/key-challenge.ts": "ac08b962bdad3153903b4762de62d987c0f521b5e7e32efc2753f78111cfdb01"
+      },
+      "killed": true
+    },
+    {
+      "name": "weak randomness by default",
+      "owner": "key-recovery game mechanics draws every text and key from the browser’s secure random source by default",
+      "failureMessages": [
+        "AssertionError: expected 0 to be greater than or equal to 20\n    at /tmp/vigenere-break-challenge-mutations-TbuuB9/src/vigenere/key-challenge.test.ts:163:40\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/labs/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "index-i1itU_4T.js",
+        "sha256": "f6f527934b7c5d5e3d63b3ff48fe22510e665b753e33e422ad4b0cb4683fe426"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/vigenere/key-challenge.ts": "83b53463bbbbb4532f627ff2266d28b6db79d867b154565d9b81729d6d007fc4"
+      },
+      "killed": true
+    },
+    {
+      "name": "win and loss titles swapped",
+      "owner": "key-recovery game mechanics decides every shared page and kit case the same way, with the same words",
+      "failureMessages": [
+        "AssertionError: short: the key: expected { won: true, …(3) } to deeply equal { won: true, …(3) }\n    at /tmp/vigenere-break-challenge-mutations-TbuuB9/src/vigenere/key-challenge.test.ts:150:57\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/labs/crypto-lab-vigenere-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "index-CZO6Lp01.js",
+        "sha256": "ff866c66a659cebae736328fdeea6374f0087a61a889de53670ab6be9f16db16"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/vigenere/key-challenge.ts": "e9d0e79f67e971121223b0f44735b6b4989e228ecf667d7116446c2ff519aefb"
+      },
+      "killed": true
     }
   ],
-  "restoredPassed": 14,
+  "restoredPassed": 17,
   "restoredBundle": {
-    "file": "index-BkKyWyPz.js",
-    "sha256": "3bd67625f2aaeca96f4eca04d983b0e51aba43414732b3cb2c73de5d91c94ad9"
+    "file": "index-BVgMtiT_.js",
+    "sha256": "e38eb591ee77e3568bb93b5a412bfc8394f520ee0cafbb2e3a6db5d7622d8ea2"
   },
   "restored": true,
   "allKilled": true

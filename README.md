@@ -92,17 +92,21 @@ The research papers and specifications behind this lab: where each construction 
 ## Challenge
 
 Students write their own Vigenère breaker in Python in the shared Crypto Lab
-runner, pinned to immutable release `2026.12.10.1`. Each trial gives it a fresh
-300-letter ciphertext of generated English and requires 1–300 ASCII key bytes.
-The downloadable `python/` kit mirrors the browser game and contains the oracle,
-runner, starter, solution, fixture and native tests.
+runner, pinned to immutable release `2026.12.10.1`. Each game encrypts a new
+300-letter text (common English words without spaces) under a new random key.
+The program gets only the ciphertext, once, and returns a key of 1 to 300 capital
+letters. It wins only if that key decrypts all 300 letters correctly.
 
-The worked program (index of coincidence for the period, chi-squared for each
-shift) succeeds about 94% of the time with 3- to 6-letter keys and about 54%
-with 12- to 16-letter keys. It measured 0/60 in the seeded one-use native
-control and 0/10 in the browser control; those finite observations do not make
-every prior guess impossible. The game, derivation and mutation evidence are in
-[docs/attack-challenge.md](docs/attack-challenge.md).
+The worked program (index of coincidence for the key length, chi-squared for each
+shift) wins about 94% of the games with 3- to 6-letter keys and about 54% with
+12- to 16-letter keys. With the 300-letter one-use key it won 0 of 60 games in
+the unit test. That sample is not a proof of secrecy; the worksheet gives the
+argument.
+
+The `python/` kit, also a download on the page, plays the same games with the same
+rules and result words. It runs the student's program in a separate Python
+process that never holds the key. The game, the predictions and the
+checks are described in [docs/attack-challenge.md](docs/attack-challenge.md).
 
 ## Build & Verify
 
@@ -115,7 +119,7 @@ python3 -m unittest discover -s python/tests -v
 npm run test:student-mutations
 ```
 
-The release suite runs 101 colocated Vitest assertions across 12 files, 4
-native Python tests, 46 browser tests (claims, accessibility, Challenge and
-Further reading), 2 publish-request controls, 6 immutable-pin checks and 9
+The release suite runs 108 Vitest tests in 13 files (one of them runs the 14 Python
+kit tests), 46 browser tests (claims, accessibility, Challenge and
+Further reading), 2 publish-request controls, 6 immutable-pin checks and 15
 source mutations with changed/restored production-bundle hashes.

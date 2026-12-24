@@ -2,14 +2,13 @@ import { mountStudentWorkspace, type StudentExercise } from 'crypto-lab-hidden-b
 import 'crypto-lab-hidden-bit/experiments/style.css';
 import { createKeyChallenge, type KeyMode } from './vigenere/key-challenge';
 
-/** The Challenge card's reading notes and links, as the shared withReadingNotes helper wrote them
- * before the Further reading list moved to src/reading.json (each source is listed there for the
- * Challenge too). */
+/** The Challenge card's reading notes and links. Each source is listed for the Challenge in
+ * src/reading.json too; src/reading.test.ts checks the citations against it. */
 const CHALLENGE_READING_NOTES: readonly string[] = [
-  'Read: Klaus Pommerening, “Kasiski’s Test: Couldn’t the Repetitions be by Accident?,” Cryptologia, vol. 30, no. 4, 2006, pp. 346–352. Candidate periods and their multiples can both create useful columns, so the worked threshold is a bounded heuristic.',
-  'Read: C. E. Shannon, “Communication Theory of Secrecy Systems*,” Bell System Technical Journal, vol. 28, no. 4, 1949, pp. 656–715. Section ten supplies the ideal one-use secrecy control; it preserves the plaintext prior rather than making every guess literally impossible.',
-  'Read: Mark Stamp, Fabio Di Troia, Miles Stamp and Jasper Huang, “Hidden Markov Models for Vigenère Cryptanalysis,” Linköping Electronic Conference Proceedings, vol. 149, HistoCrypt 2018, 2018, pp. 39–46. The reported rates belong to this exact program and generated-text distribution, not to every Vigenère attack.',
-  'Read: Christian Millichap, Yeeka Yau, Alyssa Pate and Morgan Carns, “Modifying twist algorithms for determining the key length of a Vigenère cipher,” Cryptologia, vol. 48, no. 6, 2024, pp. 558–573. The worked search range and first-threshold rule are program choices, not a uniqueness theorem for the recovered period.',
+  'Read: Klaus Pommerening, “Kasiski’s Test: Couldn’t the Repetitions be by Accident?,” Cryptologia, vol. 30, no. 4, 2006, pp. 346–352. It explains when repeated pieces of ciphertext come from the repeated key and when they are only chance, so a likely key length is evidence, not proof.',
+  'Read: C. E. Shannon, “Communication Theory of Secrecy Systems*,” Bell System Technical Journal, vol. 28, no. 4, 1949, pp. 656–715. Section ten is about perfect secrecy, the idea behind the one-use key: the ciphertext teaches an attacker nothing new about the text. A lucky guess is still possible.',
+  'Read: Mark Stamp, Fabio Di Troia, Miles Stamp and Jasper Huang, “Hidden Markov Models for Vigenère Cryptanalysis,” Linköping Electronic Conference Proceedings, vol. 149, HistoCrypt 2018, 2018, pp. 39–46. The paper attacks the cipher with a richer language model, a hidden Markov model. The worked program here is simpler, and the rates on this page belong only to that program.',
+  'Read: Christian Millichap, Yeeka Yau, Alyssa Pate and Morgan Carns, “Modifying twist algorithms for determining the key length of a Vigenère cipher,” Cryptologia, vol. 48, no. 6, 2024, pp. 558–573. It shows that the lengths you try, the text length and the key length all change how well a program can estimate the key length.',
 ];
 const CHALLENGE_READING_LINKS: readonly { readonly href: string; readonly label: string }[] = [
   { href: 'https://doi.org/10.1080/01611190600803819', label: 'Pommerening (Cryptologia 2006), via its DOI' },
@@ -57,7 +56,8 @@ export const IOC_CHI_ATTACK = `async function recover(oracle) {
 export const PYTHON_IOC_CHI_ATTACK = `def recover(oracle) -> bytes:
     challenge = oracle.challenge(None)
     ciphertext = challenge["ciphertext"]
-    values = [ord(letter) - 65 for letter in ciphertext]
+    values = [ord(letter) - 65 for letter in ciphertext]  # A = 0, ..., Z = 25
+    # How often each letter A to Z appears in ordinary English.
     english = [
         0.08167, 0.01492, 0.02782, 0.04253, 0.12702, 0.02228, 0.02015,
         0.06094, 0.06966, 0.00153, 0.00772, 0.04025, 0.02406, 0.06749,
@@ -66,14 +66,17 @@ export const PYTHON_IOC_CHI_ATTACK = `def recover(oracle) -> bytes:
     ]
 
     def column(length, offset):
+        # The letters that key letter number "offset" encrypts, if the key has this length.
         return values[offset::length]
 
     def coincidence(part):
+        # Index of coincidence: the chance that two letters picked from this column are equal.
         if len(part) < 2:
             return 0.0
         counts = [part.count(value) for value in range(26)]
         return sum(count * (count - 1) for count in counts) / (len(part) * (len(part) - 1))
 
+    # Step 1: find the key length. Take the first length whose columns look like shifted English.
     period = 1
     best_average = -1.0
     for length in range(1, 21):
@@ -85,6 +88,7 @@ export const PYTHON_IOC_CHI_ATTACK = `def recover(oracle) -> bytes:
             best_average = average
             period = length
 
+    # Step 2: try all 26 shifts for each column and keep the one closest to English (chi-squared).
     key = []
     for offset in range(period):
         part = column(period, offset)
@@ -108,23 +112,22 @@ const starter = `async function recover(oracle) {
 }`;
 
 export const PYTHON_STARTER = `def recover(oracle) -> bytes:
-    # One query returns a dictionary with a 300-letter ciphertext.
-    challenge = oracle.challenge(None)
-    ciphertext = challenge["ciphertext"]
-    # TODO: analyze the ciphertext and return the recovered A–Z key as ASCII bytes.
-    _ = ciphertext
-    return b"KEY"
+    # One call returns a dictionary with the 300-letter ciphertext.
+    ciphertext = oracle.challenge(None)["ciphertext"]
+    # TODO: work out the key from the ciphertext. It has only the letters A to Z.
+    key = "KEY"
+    return key.encode("ascii")
 `;
 
 const apiHint = 'async function recover(oracle) returns ASCII key bytes. await oracle.challenge(null) returns { ciphertext, letters } once.';
-const pythonApiHint = 'def recover(oracle) -> bytes returns 1–300 ASCII bytes A–Z. oracle.challenge(None) returns {"ciphertext": str, "letters": int} exactly once.';
+const pythonApiHint = 'Write def recover(oracle) -> bytes and return the key as 1 to 300 ASCII capital letters, such as b"KEY". Call oracle.challenge(None) once: it returns {"ciphertext": str, "letters": int}.';
 
 function exercise(
   id: string,
   mode: KeyMode,
   label: string,
   description: string,
-  inputHint: string,
+  question: string,
   prediction: string,
   explanation: string,
 ): StudentExercise<Uint8Array> {
@@ -132,17 +135,17 @@ function exercise(
     id,
     label,
     description,
-    inputHint,
+    inputHint: 'The 300 letters are common English words, picked at random from a fixed list of 278 words and written in capitals without spaces. Your program gets only the ciphertext.',
     apiHint,
     metric: {
       kind: 'recovery',
-      explanation: 'Each trial samples a fresh generated plaintext and fresh key; success requires a candidate key that decrypts all 300 letters exactly.',
+      explanation: 'Success rate: the share of games in which your key decrypts all 300 letters correctly. Every game has a new text and a new key. The Wilson interval shows how far this rate can move by chance with this many games.',
     },
     card: {
       construction: label,
-      game: 'Receive one ciphertext of 300 generated English letters and return an A–Z key whose repeating keystream decrypts every letter exactly.',
-      budget: 'Exactly one challenge query is available per trial. The plaintext and key remain private.',
-      predict: prediction,
+      game: 'You get one ciphertext of 300 letters and return a key. The page repeats your key along the ciphertext, and every letter must decrypt correctly.',
+      budget: 'One call to oracle.challenge(None) in each game. A second call ends the game with an error.',
+      predict: question,
       notes: [...CHALLENGE_READING_NOTES],
       links: [...CHALLENGE_READING_LINKS],
     },
@@ -151,7 +154,7 @@ function exercise(
     worked: {
       source: IOC_CHI_ATTACK,
       pythonSource: PYTHON_IOC_CHI_ATTACK,
-      title: 'Index of coincidence for a candidate period, then chi-squared for each shift',
+      title: 'Find the key length with the index of coincidence, then each shift with chi-squared',
       prediction,
       explanation,
     },
@@ -164,28 +167,28 @@ export const keyExercises: readonly StudentExercise<Uint8Array>[] = [
     'vig-short',
     'short',
     'Short key: 3 to 6 letters',
-    'A fresh repeating key has three through six letters. Each column receives enough text for the worked frequency model to be useful.',
-    'Each trial generates 300 English-like letters from the fixed 278-word distribution, then encrypts them under a fresh uniformly sampled key. Only the ciphertext is returned.',
-    'Worked-program success ≈ 0.94 (independent simulation: 0.9375 across 4,000 games).',
-    'Splitting by a useful candidate period creates Caesar-shifted columns. Candidate periods and multiples can preserve language-shaped columns; this program deliberately chooses the first period through twenty whose average index exceeds its fixed threshold.',
+    'Each game draws a new random key of 3 to 6 letters and repeats it along the text. Every key letter shifts many text letters by the same amount.',
+    'How many of the 300 letters does one key letter encrypt when the key has 3 letters, and when it has 6? In what share of games do you expect your program to find the whole key?',
+    'Success rate about 0.94 (94%). A separate simulation of 4,000 games gave 0.9375.',
+    'A column is the group of letters that one key letter encrypts. If the program tries the right key length, every column is English shifted by one amount, so a few letters are much more common than the others. The index of coincidence measures this. The program tries the lengths 1 to 20 and takes the first one whose average index is above 0.06. A multiple of the right length works too. Then it tries all 26 shifts for each column and keeps the one whose letter counts are closest to English; chi-squared is the measure of that distance.',
   ),
   exercise(
     'vig-long',
     'long',
     'Long key: 12 to 16 letters',
-    'The same construction uses a twelve- through sixteen-letter key, leaving fewer observations in each candidate column.',
-    'The generator and 300-letter message length are unchanged. Only the fresh key-length range changes. Only the ciphertext is returned.',
-    'Worked-program success ≈ 0.54 (independent simulation: 0.544 across 4,000 games).',
-    'The attack is unchanged, but each column now has only eighteen through twenty-five observations. More elaborate period estimators and language models may improve it; this finite result does not describe every Vigenère solver.',
+    'The same game with a new random key of 12 to 16 letters. Every key letter now shifts far fewer text letters, so there is less to count.',
+    'How many letters does one key letter encrypt now? Do you expect the same program to win more often, less often or about as often as with short keys?',
+    'Success rate about 0.54 (54%). A separate simulation of 4,000 games gave 0.544.',
+    'The program is the same, but each column now has only 18 to 25 letters. Counts of so few letters change a lot by chance, so in almost half of the games the program takes a wrong key length or gets at least one shift wrong. This rate belongs to this program only: a program that uses its evidence better can win more often.',
   ),
   exercise(
     'vig-one-time',
     'one-time',
     'Control: a 300-letter one-use key',
-    'A fresh uniformly random key is as long as the message and used once, so the repeating-column evidence disappears.',
-    'The generator and 300-letter message length are unchanged. Only the ciphertext is returned.',
-    'This worked program measured 0/60 in the seeded unit control and 0/10 in the browser control; those finite observations are not a universal zero-success theorem.',
-    'Every candidate plaintext remains consistent with some pad. The worked statistical program has no repeated columns to exploit, while perfect secrecy preserves rather than erases the nonuniform generated-text prior.',
+    'The key has 300 random letters, as many as the text, and is used for this one text only. No part of the key is used twice.',
+    'What can a program still count in this ciphertext, and does it say anything about the key? What success rate do you expect?',
+    'No wins expected. This program won 0 of 60 games in the unit test and 0 of 10 in the browser test.',
+    'Every possible 300-letter text fits some key, and every key is equally likely. So the ciphertext teaches an attacker nothing new about the text. This is perfect secrecy. The program has no repeated key to use, and any pattern it finds is chance. A lucky guess of the text is still possible, but its chance is far too small to see here. Winning no game in a sample does not prove secrecy; the argument above does.',
   ),
 ];
 
@@ -196,23 +199,24 @@ export function mountKeyChallenge(parent: HTMLElement): void {
     exercises: keyExercises,
     kind: 'Recover',
     level: 'Beginner',
-    goal: 'Write a Python ciphertext-only solver and measure how often it recovers the key that decrypts every generated letter.',
+    goal: 'Write a Python program that finds the key of a Vigenère ciphertext. Then measure how often it succeeds with short keys, long keys and a key that is used only once.',
     heading: 'Challenge',
     kicker: 'STUDENT-WRITTEN PYTHON',
-    intro: 'Turn the statistical break from the workbench into your own solver. Each trial gives you a fresh ciphertext and keeps its generated plaintext and key private. Comparing short, long, and one-use keys shows how repeated columns create evidence and why less evidence is not the same as modern security.',
-    rules: 'Each trial generates 300 letters from the fixed 278-word distribution and encrypts them under one fresh key. Your program may request the ciphertext once and must return 1–300 ASCII bytes A–Z. It succeeds only when that candidate decrypts all 300 letters exactly; an invalid call, wrong type, exception or timeout aborts the batch.',
-    runtimeHint: 'Each trial gets a fresh Python namespace, plaintext and key. Python runs in a dedicated worker with an external deadline; a timeout terminates that worker, and a later Run starts clean.',
-    traceHint: 'The transcript shows only the public ciphertext response and committed candidate length. Plaintext, key bytes and random state are never exported or placed in a share link.',
+    intro: 'The break workbench above finds a key step by step. Here you write that break yourself. In each game your program gets one new ciphertext and nothing else; the page keeps the text and the key secret. A key that repeats gives your program something to count. The three exercises show what happens when there is less and less of it.',
+    rules: 'Each game makes a new 300-letter text and a new random key. Your program may call oracle.challenge(None) once and must return a key of 1 to 300 capital letters A to Z, as bytes. You win only if your key, repeated along the ciphertext, decrypts all 300 letters correctly; the key written twice is fine too. A second call, a wrong argument, a wrong answer type or length, an exception, or more than 4 seconds in one game stops the whole batch with an error, and that game is not counted as a loss.',
+    runtimeHint: 'Each game runs your program again from the start, with a new text and a new key. Python runs in a separate worker. If one game runs longer than 4 seconds, the worker is stopped, and the next run starts a new one.',
+    traceHint: 'After a game, the page shows the first 60 letters of the ciphertext, the length of your key and how many letters it decrypted correctly. It never shows the text or the key.',
     languages: ['python'],
     classroom: {
       title: 'A classroom experiment',
       steps: [
-        'Predict the worked solver’s short-key success before running it, then compare a measured batch with that prediction.',
-        'Use the same program on long keys and explain the change in terms of observations per candidate column.',
-        'Change one period or scoring choice, rerun with fresh trials, and record whether the interval moves.',
-        'Run the one-use control and explain why finite failure is not a proof that every possible guess has probability zero.',
+        'Before you run anything, write down the success rate you expect for each of the three exercises.',
+        'Write a program for short keys, run at least 50 games and compare the rate with your prediction.',
+        'Run the same program on long keys. Explain the difference: how many letters does one key letter encrypt in each case?',
+        'Change one thing, such as how your program picks the key length. Run again and compare the two Wilson intervals.',
+        'Run the one-use key. Explain why winning no game in a batch is not a proof of secrecy, and what the proof is.',
       ],
-      handIn: 'Submit your Python program, predictions, batch history and Wilson intervals, plus a paragraph separating the finite control from the perfect-secrecy theorem.',
+      handIn: 'Your Python program, your predictions, the success rate and Wilson interval for each exercise, and a short explanation of why a repeated key can be found and a one-use key cannot.',
       link: { href: 'https://github.com/systemslibrarian/crypto-lab-vigenere-break/blob/main/docs/attack-challenge.md', label: 'Instructor and student worksheet' },
     },
     defaultTrials: 50,

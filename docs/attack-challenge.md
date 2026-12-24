@@ -6,18 +6,18 @@ pinned to immutable release `2026.12.10.1` with exact Pyodide `314.0.8`.
 
 ## The game
 
-1. Each trial draws a fresh random key and generates 300 letters of English-like
-   plaintext by sampling uniformly from a fixed 278-word list and removing spaces.
-2. `recover(oracle)` may call `oracle.challenge(None)` once. It receives only a
-   dictionary containing the ciphertext string and public letter count.
-3. The function returns 1–300 ASCII bytes `A`–`Z`. It succeeds exactly when the
-   repeating candidate decrypts all 300 generated letters correctly.
+1. Each game makes a new random key and a new text of 300 letters: common English
+   words, picked at random from a fixed list of 278 words and written without spaces.
+2. `recover(oracle)` may call `oracle.challenge(None)` once. It returns a
+   dictionary with the ciphertext and its length, and nothing else.
+3. The function returns 1 to 300 ASCII bytes `A` to `Z`. It wins only when this key,
+   repeated along the ciphertext, decrypts all 300 letters correctly.
 
-Checking the decrypted plaintext, rather than comparing key strings, accepts
-any candidate that produces the same 300-letter keystream. The hidden plaintext,
-key, random state and sampled key length never enter the transcript or export.
-An invalid call, second query, wrong return type, exception or timeout invalidates
-the batch instead of being counted as a loss.
+The check compares the decrypted text, not the key itself, so the key written
+twice also wins. The page never shows the text, the key or its length, in the game
+record or in the exported file. A wrong call, a second call, a wrong return type or
+length, an exception or more than 4 seconds in one game stops the batch with an
+error; that game is not counted as a loss.
 
 | Exercise | Fresh key per trial | Query limit |
 |---|---|---:|
@@ -29,61 +29,64 @@ the batch instead of being counted as a loss.
 
 ```python
 def recover(oracle) -> bytes:
-    challenge = oracle.challenge(None)
-    ciphertext = challenge["ciphertext"]
-    # Analyze ciphertext and return the candidate A–Z key as ASCII bytes.
-    _ = ciphertext
-    return b"KEY"
+    # One call returns a dictionary with the 300-letter ciphertext.
+    ciphertext = oracle.challenge(None)["ciphertext"]
+    # TODO: work out the key from the ciphertext. It has only the letters A to Z.
+    key = "KEY"
+    return key.encode("ascii")
 ```
 
-The helpers `hex`, `bytes`, `xor`, `blocks`, `concat`, `equal`, and
-`complement` are in scope. Python runs in a dedicated Worker. An external
-deadline can terminate an infinite loop; a later Run creates a clean worker.
+The helpers `hex`, `xor`, `blocks`, `concat`, `equal`, `complement` and `fill` are
+ready to use. Python runs in a separate worker. When a game passes its time limit,
+the worker is stopped, and a later Run starts a new one.
 A shared URL contains source code only and never executes imported code.
 
-## Predictions derived before implementation
+## Predictions
 
-The known-good program chooses the first candidate length from 1 through 20
-whose average column index of coincidence exceeds 0.06, falling back to the
-largest average, then chooses the lowest chi-squared Caesar shift per column.
-Candidate lengths and their multiples can both preserve language-shaped
-columns, so this is a bounded heuristic rather than a uniqueness theorem.
-Pommerening's repetition model supports treating candidate divisors as evidence,
-Millichap et al. show how search range and text/key lengths affect estimates,
-and Stamp et al. supply a language-model extension rather than the algorithm
-implemented here.
+A column is the group of letters that one key letter encrypts. The worked program
+tries the key lengths 1 to 20 and takes the first one whose average column index of
+coincidence is above 0.06. If there is none, it takes the length with the largest
+average. Then it tries all 26 shifts for each column and keeps the one with the
+lowest chi-squared score. A multiple of the right key length also gives columns
+that look like shifted English, so this is a rule of thumb, not a proof of the key
+length. Pommerening explains when repeated pieces of ciphertext are evidence and
+when they are chance, Millichap et al. show how the lengths tried and the text and
+key lengths change such estimates, and Stamp et al. use a richer language model
+that this program does not have.
 
-An independent implementation ran 4,000 trials per repeating-key row:
+A separate program played 4,000 games for each repeating key before the page was
+written. It was checked again in December 2026 with a new, independent program and
+36,000 games for each row:
 
-| Exercise | Predicted success | Seeded native control |
-|---|---:|---:|
-| Short key, 300 letters | 0.9375 | at least 0.90 over 400 |
-| Long key, 300 letters | 0.544 | between 0.48 and 0.61 over 400 |
-| One-use control | perfect-secrecy control | 0 of 60 for this program and seed |
+| Exercise | Expected success | 4,000 games | 36,000 games | Unit test accepts (400 games) |
+|---|---:|---:|---:|---:|
+| Short key | about 0.94 | 0.9375 | 0.940 | 0.88 to 0.99 |
+| Long key | about 0.54 | 0.544 | 0.548 | 0.44 to 0.65 |
+| One-use key | no wins | not run | 0 wins | 0 of 60 games |
 
-The reported metric is exact-recovery successes divided by `N`; the browser and
-kit report a two-sided 95% Wilson interval for that success rate. `N` means `N`
-independent trials, each with a newly generated plaintext and key. There is no
-useful uniform “chance” baseline for exact recovery under this nonuniform text
-generator, so the panel does not manufacture a distinguishing advantage. The
-unit acceptance bounds are 0.88–0.99 over 400 short-key games and 0.44–0.65 over
-400 long-key games. The independent native smoke bounds are deliberately wider:
-0.80–1.00 and 0.30–0.75 over 120 games. The browser requires at least 6 short-key
-wins in 10 and the observed 0-of-10 one-use control.
+The page and the kit report the success rate, wins divided by completed games, with
+a two-sided 95% Wilson interval. There is no simple "guessing" rate to compare it
+with, because the texts are not all equally likely. The kit's tests use 120 games
+and wider limits: 0.80 to 1.00 and 0.30 to 0.75. The browser test asks for at least
+6 wins in 10 games with short keys and 0 of 10 with the one-use key.
 
-The one-use row does not claim that every guess has literal success probability
-zero. Perfect secrecy preserves the generated plaintext prior: the best prior
-guess has a nonzero, astronomically small exact-recovery probability. The
-finite 0-of-60 native result and 0-of-10 browser check are observations about
-this worked program, not a universal zero-success theorem.
+With the one-use key, every text of 300 letters fits some key, and every key is
+equally likely. So the ciphertext teaches an attacker nothing new about the text;
+this is perfect secrecy. An attacker can still guess, because some texts are more
+likely than others, but the chance of guessing all 300 letters is far too small to
+see in any run. Winning no game in a sample does not prove perfect secrecy.
 
 ## Independent controls and checks
 
 `src/vigenere/key-challenge.test.ts` checks encryption, all key-length ranges,
-alphabet coverage, freshness, exact recovery, equivalent repeated keys,
-query limits, sticky failures, secret-free results, the browser/Python fixture,
-and the predicted rate bounds. `python/tests/test_kit.py` independently repeats
-the fixture, game contract, failure behavior and seeded predictions.
+alphabet coverage, new secure randomness in every game, exact recovery, the key
+written twice, the query limit, that the first broken rule stays, that no secret is
+in the result, and the success rates. `python/fixtures/decisions.json` holds three
+games with calls, answers and expected results; the page's test and
+`python/tests/test_kit.py` both replay it. The kit's tests also try to read the key
+from inside the student's program. `src/student-challenge.test.ts` runs the kit's
+tests and checks that the page and the kit ship the same starter, worked program,
+word list and helpers.
 
 The browser acceptance suite covers real edits retiring results, no-op events
 preserving them, fresh run identifiers on deliberate reruns, duplicate active

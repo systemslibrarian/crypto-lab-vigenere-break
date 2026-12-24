@@ -1,6 +1,10 @@
-"""Public game constructor and deterministic fixture adapter."""
+"""Makes the games of this kit, and replays the shared test fixtures.
 
-from labkit.game import KeyGame, encrypt_letters, letters_recovered
+run_game.py calls create_game in its own process. Your program never gets the
+game object: its `oracle` can only ask for the ciphertext.
+"""
+
+from labkit.game import KEY_SPECS, KeyGame, encrypt_letters, letters_recovered  # noqa: F401
 
 
 def create_game(mode="short", random_bytes=None):
@@ -16,4 +20,4 @@ def fixture_result(case):
     game = KeyGame(case["mode"], instance=instance)
     response = game.challenge(case["challenge"]["input"])
     answer = bytes.fromhex(case["candidate_hex"])
-    return response, letters_recovered(instance, answer.decode("ascii")), game.finish(answer)
+    return response, letters_recovered(instance, answer.decode("ascii")), game.finish(answer).won

@@ -39,6 +39,12 @@ const owners = {
   "key letters from half the alphabet": "key letters are drawn from the whole alphabet",
   "encryption subtracts the key": "encrypts c_i = p_i + k_(i mod L) mod 26 over 300 generated letters",
   "forgotten sticky failure": "rejects malformed keys and the failure is fatal",
+  "second query allowed": "allows exactly one awaited challenge query and keeps failures sticky",
+  "small letters accepted": "rejects malformed keys and the failure is fatal",
+  "301-letter key accepted": "rejects malformed keys and the failure is fatal",
+  "oracle hands out the key": "gives the program the ciphertext and its length, and nothing else",
+  "weak randomness by default": "draws every text and key from the browser\u2019s secure random source by default",
+  "win and loss titles swapped": "decides every shared page and kit case the same way, with the same words",
 };
 
 /** [name, [[file, before, after], ...]] — each anchor must occur exactly once. */
@@ -52,6 +58,12 @@ const mutations = [
   ["key letters from half the alphabet", [[CHALLENGE, "key += String.fromCharCode(65 + draw(26));", "key += String.fromCharCode(65 + (draw(26) % 13));"]]],
   ["encryption subtracts the key", [[CHALLENGE, "(plaintext.charCodeAt(i) - 65 + key.charCodeAt(i % key.length) - 65) % 26", "(plaintext.charCodeAt(i) - 65 - key.charCodeAt(i % key.length) + 65 + 26) % 26"]]],
   ["forgotten sticky failure", [[CHALLENGE, "if (failure) throw failure;", "if (false) throw failure;"]]],
+  ["second query allowed", [[CHALLENGE, "if (used !== 0) throw new RangeError", "if (used > 1) throw new RangeError"]]],
+  ["small letters accepted", [[CHALLENGE, "byte < 65 || byte > 90", "byte < 65 || byte > 122"]]],
+  ["301-letter key accepted", [[CHALLENGE, "raw.length > instance.ciphertext.length", "raw.length > instance.ciphertext.length + 1"]]],
+  ["oracle hands out the key", [[CHALLENGE, "return { ciphertext: instance.ciphertext, letters: instance.ciphertext.length };", "return { ciphertext: instance.ciphertext, letters: instance.ciphertext.length, key: instance.key };"]]],
+  ["weak randomness by default", [[CHALLENGE, "crypto.getRandomValues(new Uint8Array(n))", "new Uint8Array(n).map(() => Math.floor(Math.random() * 256))"]]],
+  ["win and loss titles swapped", [[CHALLENGE, "title: won ? 'Plaintext recovered exactly' : 'Not the key'", "title: won ? 'Not the key' : 'Plaintext recovered exactly'"]]],
 ];
 
 const evidence = {

@@ -1,6 +1,7 @@
-"""Native challenger matching Vigenère Break's browser experiment."""
+"""The game of the page's Challenge, for your own computer: same rules, checks and words."""
 
 import secrets
+from dataclasses import dataclass, field
 
 
 KEY_SPECS = {
@@ -12,7 +13,15 @@ WORDS = "the of and to in is that it was for on are as with his they at be this 
 
 
 class GameError(Exception):
-    """Fail-closed game or student-program error."""
+    """A broken rule. The game ends as an error: never a win, never a loss."""
+
+
+@dataclass
+class Outcome:
+    won: bool
+    title: str
+    detail: str
+    record: dict = field(default_factory=dict)
 
 
 class Draw:
@@ -65,9 +74,11 @@ def letters_recovered(instance, candidate):
 
 
 def _candidate(value, maximum):
-    if not isinstance(value, bytes) or not 1 <= len(value) <= maximum or any(byte < 65 or byte > 90 for byte in value):
-        raise GameError(f"recover(oracle) must return 1 to {maximum} ASCII bytes A-Z.")
-    return value.decode("ascii")
+    if isinstance(value, (bytes, bytearray, memoryview)):
+        value = memoryview(value).tobytes()   # plain bytes, whatever class the program used
+        if 1 <= len(value) <= maximum and all(65 <= byte <= 90 for byte in value):
+            return value.decode("ascii")
+    raise GameError(f"recover(oracle) must return 1 to {maximum} ASCII bytes A-Z.")
 
 
 class KeyGame:
@@ -110,6 +121,14 @@ class KeyGame:
             self._available()
             candidate = _candidate(answer, len(self._instance["ciphertext"]))
             self._closed = True
-            return letters_recovered(self._instance, candidate) == len(self._instance["ciphertext"])
+            letters = len(self._instance["ciphertext"])
+            recovered = letters_recovered(self._instance, candidate)
+            won = recovered == letters
+            return Outcome(
+                won=won,
+                title="Plaintext recovered exactly" if won else "Not the key",
+                detail=f"Your {len(candidate)}-byte candidate decrypts {recovered} of {letters} letters correctly.",
+                record={"construction": self.mode, "answerLength": len(candidate), "recovered": recovered, "challenges": self._used},
+            )
         except Exception as cause:
             self._fail(cause)

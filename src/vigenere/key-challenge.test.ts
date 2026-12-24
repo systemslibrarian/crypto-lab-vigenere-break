@@ -2,7 +2,8 @@
  * Key-recovery challenger. Success rates are the predictions an independent
  * Python version of the worked program produced before this code existed.
  */
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { createKeyChallenge, encryptLetters, KEY_SPECS, lettersRecovered, makeDraw, sampleInstance, WORDS, type KeyMode } from './key-challenge';
 import { seededBytes } from './test-platform';
@@ -117,6 +118,59 @@ describe('key-recovery game mechanics', () => {
     await game.oracles.challenge(null);
     await expect(game.oracles.challenge(null)).rejects.toThrow('exactly one');
     expect(() => game.parseResult(keyBytes('A'))).toThrow('exactly one');
+  });
+
+  it('decides every shared page and kit case the same way, with the same words', async () => {
+    // python/fixtures/decisions.json: expected values computed apart from both programs; the kit's tests read it too.
+    const games = JSON.parse(readFileSync('python/fixtures/decisions.json', 'utf8')) as {
+      mode: KeyMode; key: string; plaintext: string; ciphertext: string;
+      cases: { name: string; calls: unknown[]; answer: unknown; error?: string; won?: boolean; title?: string; detail?: string; record?: object }[];
+    }[];
+    expect(games.map(({ mode }) => mode)).toEqual(['short', 'long', 'one-time']);
+    const revive = (value: unknown): unknown => (value && typeof value === 'object' && '__bytes__' in value
+      ? Uint8Array.from(Buffer.from(String(value.__bytes__), 'hex')) : value);
+    for (const shared of games) {
+      for (const test of shared.cases) {
+        const label = `${shared.mode}: ${test.name}`;
+        let block = 0; // The kit's test builds the same bytes: SHA-256 of a label and a counter.
+        const randomBytes = (n: number): Uint8Array => Uint8Array.from(Array.from({ length: n / 32 }, () =>
+          [...createHash('sha256').update(`vigenere-fixture/${shared.mode}/${block++}`).digest()]).flat());
+        const game = await createKeyChallenge(shared.mode, { randomBytes });
+        const attempt = async () => {
+          for (const argument of test.calls) {
+            expect(await game.oracles.challenge(revive(argument)), label).toEqual({ ciphertext: shared.ciphertext, letters: 300 });
+          }
+          return game.finish(game.parseResult(revive(test.answer)));
+        };
+        if (test.error !== undefined) {
+          await expect(attempt(), label).rejects.toThrow(test.error);
+          expect(() => game.parseResult(keyBytes(shared.key)), label).toThrow(test.error); // the first broken rule stays
+        } else {
+          const { won, title, detail, record } = await attempt();
+          expect({ won, title, detail, record }, label).toEqual({ won: test.won, title: test.title, detail: test.detail, record: test.record });
+        }
+      }
+    }
+  });
+
+  it('draws every text and key from the browser’s secure random source by default', async () => {
+    const secure = vi.spyOn(crypto, 'getRandomValues');
+    const weak = vi.spyOn(Math, 'random');
+    try {
+      const seen = new Set<string>();
+      for (let g = 0; g < 20; g++) seen.add(((await (await createKeyChallenge('one-time')).oracles.challenge(null)) as { ciphertext: string }).ciphertext);
+      expect(seen.size).toBe(20);
+      expect(secure.mock.calls.length).toBeGreaterThanOrEqual(20);
+      expect(weak).not.toHaveBeenCalled();
+    } finally { vi.restoreAllMocks(); }
+  });
+
+  it('gives the program the ciphertext and its length, and nothing else', async () => {
+    const game = await createKeyChallenge('short');
+    expect(Object.keys(game.oracles)).toEqual(['challenge']);
+    const reply = await game.oracles.challenge(null) as { ciphertext: string };
+    expect(Object.keys(reply)).toEqual(['ciphertext', 'letters']);
+    expect(reply.ciphertext).toMatch(/^[A-Z]{300}$/);
   });
 
   it('does not place the hidden key or plaintext in exported result fields', async () => {

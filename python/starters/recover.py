@@ -1,7 +1,6 @@
 def recover(oracle) -> bytes:
-    """Return the recovered A–Z key as ASCII bytes."""
-    challenge = oracle.challenge(None)
-    ciphertext = challenge["ciphertext"]
-    # TODO: analyze the ciphertext and replace this placeholder.
-    _ = ciphertext
-    return b"KEY"
+    # One call returns a dictionary with the 300-letter ciphertext.
+    ciphertext = oracle.challenge(None)["ciphertext"]
+    # TODO: work out the key from the ciphertext. It has only the letters A to Z.
+    key = "KEY"
+    return key.encode("ascii")

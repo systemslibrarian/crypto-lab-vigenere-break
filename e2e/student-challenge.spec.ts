@@ -56,6 +56,8 @@ test.describe('key-recovery challenge', () => {
       'def recover(oracle) -> bytes:\n    oracle.challenge(1)\n    return b"A"\n',
       'def recover(oracle) -> bytes:\n    oracle.challenge(None)\n    oracle.challenge(None)\n    return b"A"\n',
       'def recover(oracle) -> bytes:\n    oracle.challenge(None)\n    return b"lowercase"\n',
+      // Catching the error does not save the game: the first broken rule ends it.
+      'def recover(oracle) -> bytes:\n    try:\n        oracle.challenge(1)\n    except Exception:\n        pass\n    return b"A"\n',
     ]) {
       await page.locator('#student-code').fill(code);
       await page.locator('#student-run').click();
@@ -111,6 +113,12 @@ test('Challenge has the standard identity, order, Python entry point, redirects 
   await expect(page.locator('input[name="student-language"]')).toHaveCount(0);
   await expect(page.locator('#student-code')).toHaveValue(/def recover\(oracle\) -> bytes:/);
   await expect(page.locator('#student-python-kit a')).toHaveAttribute('href', 'vigenere-break-python-kit.zip');
+  // The card asks for a prediction. The measured rate stays under "Show solution".
+  for (const id of ['vig-long', 'vig-one-time', 'vig-short']) {
+    await select(page, id);
+    await expect(page.locator('#student-card .student-card-facts dd').last()).toHaveText(/\?$/);
+    await expect(page.locator('#student-contract')).not.toContainText(/0\.\d|coincidence|chi-squared/i);
+  }
   await expect(page.locator('.challenge-callout a')).toHaveAttribute('href', '#challenge');
   expect(await page.locator('.challenge-callout').evaluate((node) => node.previousElementSibling?.classList.contains('cl-hero'))).toBe(true);
   await expect(page.locator('#challenge')).toHaveAttribute('data-runner-release', '2026.12.10.1');
