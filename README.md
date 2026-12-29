@@ -92,7 +92,7 @@ The research papers and specifications behind this lab: where each construction 
 ## Challenge
 
 Students write their own Vigenère breaker in Python in the shared Crypto Lab
-runner, pinned to immutable release `2026.12.10.1`. Each game encrypts a new
+runner, pinned to immutable release `2026.12.29.1`. Each game encrypts a new
 300-letter text (common English words without spaces) under a new random key.
 The program gets only the ciphertext, once, and returns a key of 1 to 300 capital
 letters. It wins only if that key decrypts all 300 letters correctly.

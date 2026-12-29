@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { boot, NARROW, scan } from './gate';
+import { HINTS } from '../src/challenge-hints';
 
 async function select(page: Page, id: string): Promise<void> {
   await page.locator('#student-exercise').selectOption(id);
@@ -121,7 +122,7 @@ test('Challenge has the standard identity, order, Python entry point, redirects 
   }
   await expect(page.locator('.challenge-callout a')).toHaveAttribute('href', '#challenge');
   expect(await page.locator('.challenge-callout').evaluate((node) => node.previousElementSibling?.classList.contains('cl-hero'))).toBe(true);
-  await expect(page.locator('#challenge')).toHaveAttribute('data-runner-release', '2026.12.10.1');
+  await expect(page.locator('#challenge')).toHaveAttribute('data-runner-release', '2026.12.29.1');
   await expect(page.locator('#challenge')).toHaveAttribute('data-pyodide-version', '314.0.8');
   expect(await page.locator('[data-challenge-part]').evaluateAll((nodes) => nodes.map((node) => (node as HTMLElement).dataset.challengePart))).toEqual(
     ['title', 'goal', 'intro', 'reference', 'editor', 'execution', 'results', 'solution', 'share', 'kit'],
@@ -232,4 +233,25 @@ test('FAIL-CLOSED: oversized share code names the cap and creates no link', asyn
   await expect(page.locator('#student-share-status')).toContainText('too long to share as a link');
   await expect(page.locator('#student-share-status')).toContainText('limit is 8,000');
   await expect(page.locator('#student-share-link')).toHaveValue('');
+});
+
+test('every exercise has its own three hints, opened one at a time above the solution', async ({ page }) => {
+  await page.goto('./#challenge');
+  const exercise = page.locator('#student-exercise');
+  await expect(exercise).toBeVisible();
+  const items = page.locator('#student-hint-list > li');
+  const next = page.locator('#student-hint-next');
+  const ids = await exercise.locator('option').evaluateAll((all) => all.map((option) => (option as HTMLOptionElement).value));
+  expect([...ids].sort()).toEqual(Object.keys(HINTS).sort());
+  for (const [id, hints] of Object.entries(HINTS)) {
+    await exercise.selectOption(id);
+    await expect(items).toHaveCount(0);
+    for (const [index, text] of [hints.look, hints.idea, hints.outline].entries()) {
+      await next.click();
+      await expect(items).toHaveCount(index + 1);
+      await expect(items.last().locator('p')).toHaveText(text);
+    }
+    await expect(next).toBeHidden();
+  }
+  expect(await page.locator('#student-hints').evaluate((hints) => hints.nextElementSibling?.id)).toBe('student-worked');
 });

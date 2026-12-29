@@ -2,7 +2,7 @@
 
 Worksheet for instructors and students. The **Challenge** section at the end of
 the live lab runs student-written Python in the shared Crypto Lab runner,
-pinned to immutable release `2026.12.10.1` with exact Pyodide `314.0.8`.
+pinned to immutable release `2026.12.29.1` with exact Pyodide `314.0.8`.
 
 ## The game
 

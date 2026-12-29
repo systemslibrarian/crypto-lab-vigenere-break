@@ -1,5 +1,6 @@
 import { mountStudentWorkspace, type StudentExercise } from 'crypto-lab-hidden-bit/experiments';
 import 'crypto-lab-hidden-bit/experiments/style.css';
+import { HINTS } from './challenge-hints';
 import { createKeyChallenge, type KeyMode } from './vigenere/key-challenge';
 
 /** The Challenge card's reading notes and links. Each source is listed for the Challenge in
@@ -123,7 +124,7 @@ const apiHint = 'async function recover(oracle) returns ASCII key bytes. await o
 const pythonApiHint = 'Write def recover(oracle) -> bytes and return the key as 1 to 300 ASCII capital letters, such as b"KEY". Call oracle.challenge(None) once: it returns {"ciphertext": str, "letters": int}.';
 
 function exercise(
-  id: string,
+  id: keyof typeof HINTS,
   mode: KeyMode,
   label: string,
   description: string,
@@ -158,6 +159,7 @@ function exercise(
       prediction,
       explanation,
     },
+    hints: HINTS[id],
     createGame: () => createKeyChallenge(mode),
   };
 }
